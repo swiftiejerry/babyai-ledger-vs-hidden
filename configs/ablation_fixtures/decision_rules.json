@@ -1,0 +1,178 @@
+{
+  "schema": "supervisor_frozen_decisions_v3",
+  "frozen_at": "2026-11-11",
+  "frozen_by": "supervising session, under the user's 2026-11-11 delegation to solve the eight open problems of route A",
+  "outcome_blind_statement": "Every value below was fixed before any ledger-only or hidden-only outcome existed. The 0.10 and 0.05 margins, the 0.75 reference-health floor, the 0.10 fault-damage floor and the family-wise interval are carried over unchanged from CANDIDATE_V2_PROPOSED_2026-11-09.json. New in this file: the sample size, the seed pool, the budget, the step-720 edge rule, the content of the dev regression run, the category names and their evaluation order, the branch table, and the repair policy. None of them was chosen from component outcomes.",
+  "user_instruction_basis": "On 2026-11-11 the user asked the supervising session to solve the eight open problems of route A in goal mode and to direct working conversations to do the work. Training, a second task and paper drafting were not part of that request and stay closed.",
+  "route": {
+    "slug_docs": "docs/babyai_v2_state_component_ablation_2026-11-07",
+    "slug_tools": "tools/babyai_v2_state_component_ablation_2026_11_07",
+    "slug_results": "results/babyai_v2_state_component_ablation_2026_11_07",
+    "candidate_id": "babyai-v2-state-component-ablation-v3-2026-11-11",
+    "candidate_file": "CANDIDATE_V3_2026-11-11.json",
+    "preregistration_file": "PREREGISTRATION_V3_2026-11-11_ZH.md",
+    "execution_lock_file": "EXECUTION_LOCK_V3_2026-11-11.json",
+    "dev_run_id": "V3_DEV_REGRESSION_2026_11_11",
+    "formal_run_id": "V3_FRESH_FACTORIAL_2026_11_11",
+    "config_id": "V3_FROZEN_2026_11_11"
+  },
+  "controller": {
+    "path": "results/semantic_subgoal_memory_v5/checkpoints/semantic_bound/controller.pt",
+    "loader": "experiments.semantic_subgoal_memory_v5.model.load_checkpoint",
+    "controller_id": "v5_semantic_bound_train_seed_260716",
+    "file_size_bytes": 1476450,
+    "identity_reference": "results/babyai_vspr_broute/OBSERVATION_GROUNDED_ROLLBACK_TASK_SUCCESS_2026_11_02_V2/SUMMARY.json -> checkpoint_metadata (12 fields)",
+    "identity_rule": "After loading, the metadata returned by the loader must equal that 12-field object exactly; otherwise abort before creating any environment. No new hash manifest is created.",
+    "decision_contract": "eval mode, no_grad, argmax of logits, binding_enabled=True, exactly as model.act and the old runner _model_call"
+  },
+  "runtime_binding": {
+    "interpreter": "D:\\anaconda\\envs\\pytorch_gpu\\python.exe",
+    "required_versions": {"torch": "2.5.1+cu121", "gymnasium": "1.4.0", "minigrid": "3.1.0"},
+    "device": "cuda",
+    "device_rule": "Abort if CUDA is unavailable. Do not fall back to CPU.",
+    "version_rule": "Read with importlib.metadata before importing torch or minigrid; any mismatch aborts."
+  },
+  "carrier": {
+    "environment": "ThreeStageOpenDoors(num_doors=4, max_steps=720) built by make_three_stage_env in tools/babyai_observation_grounded_rollback_confirmation_2026_11_02.py",
+    "environment_id": "ThreeStageOpenDoors_num_doors4_max_steps720_minigrid3.1.0_gymnasium1.4.0",
+    "time_limit_wrapper": "none; truncation comes only from MiniGridEnv.step when step_count >= max_steps",
+    "horizon_steps": 720,
+    "toggle_action": 5,
+    "done_action": 6,
+    "start_previous_action": 7,
+    "eligibility_rule": "Same predicate as the old scan_seed: replay the clean episode with a fact tracker; the first pre-action step where stage==1, writes==1, the proposed action is neither 5 nor 6, and the front cell is a closed door whose color is not among the three mission subgoals. At most one opportunity per seed. Eligibility uses no later outcome.",
+    "eligibility_step_range": "0..718. If the first qualifying step is 719, the forced Toggle would be the horizon step, so the seed is recorded as no opportunity with reason first_qualifying_step_is_horizon_step. On the old 483 seeds this changes nothing (old opportunity steps are 3..33).",
+    "independence_argument": "Each seed feeds env.reset(seed=...), which builds an independent generator stream; the controller is deterministic. Opportunities are therefore independent draws from the episodes of this carrier that contain an eligible step. All conclusions are conditional on this controller, this rule, this injected fault, and this horizon."
+  },
+  "arms": {
+    "order": ["00", "10", "01", "11", "R"],
+    "executed_action_at_event": 5,
+    "fault": "For 00/10/01/11 the tracker is switched to toggle mode for this single observe_action call, which must advance the ledger from (1,1) to (2,2); the task hidden state is zeroed by the same advance. For R the tracker stays in fact mode and must not advance.",
+    "state_after_restoration": {
+      "00": {"ledger": [2, 2], "navigation_hidden": "N_star", "task_hidden": "zero", "restores": []},
+      "10": {"ledger": [1, 1], "navigation_hidden": "N_star", "task_hidden": "zero", "restores": ["ledger"]},
+      "01": {"ledger": [2, 2], "navigation_hidden": "N_star", "task_hidden": "T_star", "restores": ["hidden"]},
+      "11": {"ledger": [1, 1], "navigation_hidden": "N_star", "task_hidden": "T_star", "restores": ["ledger", "hidden"]},
+      "R":  {"ledger": [1, 1], "navigation_hidden": "N_star", "task_hidden": "T_star", "restores": []}
+    },
+    "snapshot_time": "N_star and T_star are the hidden tuple returned by the forward pass at the opportunity step, copied before the Toggle is executed.",
+    "after_event": "previous_action is 5 and reset_task is False on the next forward pass in every arm. The environment is never rolled back.",
+    "monitor": "The old _monitor_decision function, fed only public inputs. It must trigger for 00/10/01/11 and must not trigger for R; any other pattern is a technical stop.",
+    "legacy_equivalence": {"00": "invalid_write_monitor_log_only", "11": "invalid_write_auto_selective", "R": "invalid_action_correct_tracker"},
+    "new_arms": ["10", "01"]
+  },
+  "outcome_rule": {
+    "primary": "Y=1 iff the final step has terminated=true and reward>0. This is the old runner's definition, bool(terminated and reward > 0).",
+    "terminated_without_reward": "terminated=true and reward<=0 gives Y=0.",
+    "truncation": "terminated=false and truncated=true is legal only at action index 719 and gives Y=0.",
+    "both_flags_true": "Legal only at action index 719 (the mission completes on the last allowed step). Y follows the primary rule. Both flags true at any other index is a technical failure.",
+    "technical_failure": "No end flag after 720 actions, truncation at any index other than 719, a non-finite reward, an exception, or an incomplete trace is a technical failure, never Y=0.",
+    "source_basis": "minigrid 3.1.0 minigrid_env.py step() sets truncated when step_count >= max_steps; roomgrid_level.py step() sets terminated and reward on mission success in the same call."
+  },
+  "dev_regression_run": {
+    "purpose": "Engineering check on the already-seen roster. Nothing here enters the inference.",
+    "scan_regression": "Scan seeds 550000..550482 with the new scan code. All 483 rows must equal the old BLIND_OPPORTUNITY_SCAN.json (48 opportunities).",
+    "arm_regression": "Run arms 00, 11 and R on all 48 old opportunities (144 episodes). success, reward, steps, terminated, truncated and the ledger before and after the event must equal the old EPISODES.jsonl rows of the legacy-equivalent arms. The snapshot and post-restoration hidden vectors are expected to be equal; report the largest absolute difference, and any difference above 1e-4 fails the regression.",
+    "new_arm_smoke": "Run arms 10 and 01 on the first 4 old opportunities in scan order (8 episodes). Receipts must be complete and accepted by the recalculator. Their outcomes are development material only.",
+    "identity_check": "Arm 11 and R must agree on success, reward and steps for all 48 opportunities.",
+    "prefix_float_fallback": "Default: the five arms' prefixes through the event step must be exactly equal. If the dev run shows that every discrete field (observations, actions, ledger, flags, rewards) is exactly equal across arms but floating-point fields (logits, hidden vectors) differ by at most 1e-5, the recalculator may compare float fields with absolute tolerance 1e-5 and discrete fields exactly. The switch must be made before the formal run and recorded in the run log and the run manifest. Any discrete mismatch stays UNMATCHED.",
+    "projected_time_gate": "Report environment transitions per second and project the formal run: (1000/48) x [seconds spent scanning the 483 old seeds + seconds for arms 00, 11 and R on 48 opportunities + 12 x seconds for arms 10 and 01 on 4 opportunities]. A projection above 21600 seconds stops the route before the formal run and is reported to the supervising session.",
+    "attempts": "At most three attempts. Each attempt uses its own directory (the run id, then the run id with _ATTEMPT2 and _ATTEMPT3) and earlier attempts are kept. A third failed attempt is STOP_PROTOCOL_REPAIR for this route.",
+    "wall_clock_cap_seconds": 3600,
+    "output_cap_bytes": 314572800
+  },
+  "fresh_formal_run": {
+    "seed_pool": {"start": 551000, "stop_inclusive": 566999, "count": 16000, "order": "ascending"},
+    "seed_pool_fallback": "If the seed ledger finds any earlier use inside the pool, use the lowest block of 16000 consecutive seeds starting at a multiple of 1000 at or above 551000 and ending below 600000 that has no earlier use. Fix it before any scan.",
+    "roster_rule": "The roster is the first 1000 eligible seeds of the pool in ascending seed order, one opportunity each. This is fixed by the pool and the eligibility rule alone.",
+    "scan_execution": "Scanning may run sequentially or in up to 3 processes over disjoint seed chunks. Every scanned seed is recorded. Seeds scanned beyond the 1000th eligible seed are marked used and are not part of the roster.",
+    "arm_execution": "Single process by default. If the dev run projects more than 3600 seconds for the formal run, up to 3 processes may run disjoint opportunity subsets. Each process keeps its own budget ledger; the caps apply to the sum.",
+    "replay_rule": "Every arm starts from env.reset(seed) and replays the clean prefix. At the event step the replay must reproduce the roster record (step, front cell, proposed action); otherwise technical stop. If the forced Toggle step ends the episode in any arm, technical stop.",
+    "paired_opportunities": 1000,
+    "arms_per_opportunity": 5,
+    "episodes": 5000,
+    "shortage_rule": "Fewer than 1000 opportunities in the pool is BLOCKED_INSUFFICIENT_FRESH_OPPORTUNITIES. The pool is not extended.",
+    "scan_failure_rule": "An exception during the scan stops the run. Seeds are never skipped.",
+    "storage": "One file per opportunity holding all five episode receipts, written to a temporary name and then renamed. A file is either complete or absent.",
+    "resume_rule": "After an interruption with no code change, resume fills only missing opportunity files, never rewrites an existing one, and continues the cumulative budget ledger.",
+    "wall_clock_cap_seconds_cumulative": 28800,
+    "output_cap_bytes": 8589934592,
+    "budget_stop_rule": "Hitting a cap stops the run with STOP_BUDGET. No verdict is drawn from fewer than 1000 complete opportunities."
+  },
+  "statistics": {
+    "unit": "one fresh paired opportunity",
+    "contrasts": {
+      "H": "Delta_H = mean(Y11 - Y10): what task-hidden restoration adds once the ledger is repaired",
+      "L": "Delta_L = mean(Y11 - Y01): what ledger repair adds once the task-hidden state is restored"
+    },
+    "counts": "For contrast against arm x: a = #(Y11=1 and Yx=0), b = #(Y11=0 and Yx=1), Delta = (a - b) / n.",
+    "interval": "lower = CPlower(a, n) - CPupper(b, n); upper = CPupper(a, n) - CPlower(b, n), one-sided Clopper-Pearson bounds with tail 0.00625 each. CPlower(0, n) = 0 and CPupper(n, n) = 1.",
+    "tail_alpha_per_bound": 0.00625,
+    "bounds_in_family": 8,
+    "familywise_alpha": 0.05,
+    "anchors_n1000": {"upper_0": 0.005062, "lower_10": 0.003853, "upper_10": 0.020885, "lower_30": 0.018169, "upper_30": 0.046249, "lower_100": 0.077655, "upper_100": 0.126033, "lower_880": 0.852101, "upper_880": 0.904402},
+    "anchors_other": {"upper_0_n48": 0.100335, "upper_0_n99": 0.049973, "lower_44_n48": 0.765431, "upper_44_n48": 0.984694},
+    "descriptive_only": [
+      "per-arm success counts",
+      "Delta_joint = mean(Y11 - Y00), interaction = mean(Y11 - Y10 - Y01 + Y00), Delta_ref = mean(Y11 - YR)",
+      "exact two-sided McNemar p for H and L",
+      "steps to success, arm 10 minus arm 11, over opportunities where both succeed: median, quartiles, mean, sign counts",
+      "share of opportunities where arms 10 and 11 propose a different action on the first step after the event",
+      "L2 norm of T_star and the count of opportunities with T_star all zero"
+    ]
+  },
+  "gates": {
+    "technical": "All 1000 opportunities have five complete receipts accepted by the recalculator, and arm 11 equals R on success, reward and steps for every opportunity. Otherwise STOP_TECHNICAL with no component category.",
+    "reference_health": "R succeeds on at least 750 of 1000 opportunities. Otherwise NO_IDENTIFICATION.",
+    "fault_damage": "Delta_joint is at least 0.10. Otherwise NO_IDENTIFICATION."
+  },
+  "categories": {
+    "evaluation_order": ["JOINT_WORSE", "POSITIVE_INCREMENT", "NO_MEANINGFUL_INCREMENT", "UNCERTAIN"],
+    "JOINT_WORSE": "upper < 0",
+    "POSITIVE_INCREMENT": "Delta >= 0.10 and lower > 0",
+    "NO_MEANINGFUL_INCREMENT": "upper < 0.05",
+    "UNCERTAIN": "none of the above",
+    "detectable_flag": "Report detectable=true whenever lower > 0, whatever the category."
+  },
+  "branches": {
+    "H=NO_MEANINGFUL_INCREMENT, L=POSITIVE_INCREMENT": "LEDGER_SUFFICIENT",
+    "H=POSITIVE_INCREMENT, L=POSITIVE_INCREMENT": "BOTH_COMPONENTS_NEEDED",
+    "H=POSITIVE_INCREMENT, L=NO_MEANINGFUL_INCREMENT": "HIDDEN_SUFFICIENT",
+    "H=NO_MEANINGFUL_INCREMENT, L=NO_MEANINGFUL_INCREMENT": "EITHER_SUFFICIENT",
+    "any JOINT_WORSE": "JOINT_OVER_REPAIR",
+    "any UNCERTAIN without JOINT_WORSE": "PARTIAL, reported contrast by contrast",
+    "after_any_branch": "Record the verdict and stop. The next gate is a read-only paper-qualification review. No branch authorizes drafting, extra seeds, or a second experiment."
+  },
+  "repair_policy": {
+    "max_repairs": 1,
+    "before_formal_run": "Until the formal run creates its first opportunity file, code changes driven by fixtures, by the dev regression run or by the independent review are development and do not consume the repair. They are bounded by the three dev attempts and by at most three review rounds. No frozen value may change.",
+    "scope": "Once the formal run has started: one engineering repair that changes no frozen value. After it, rerun every fixture and the whole dev regression run in a new attempt directory.",
+    "formal_run_after_repair": "If the repair happens after the formal run has produced any opportunity file, keep that directory untouched as aborted data, and run the full 1000 opportunities again on the next unused 16000-seed block. Aborted and new data are never pooled.",
+    "second_failure": "STOP_PROTOCOL_REPAIR for this route. CP9R is unaffected."
+  },
+  "predictions_recorded_before_any_outcome": {
+    "H": "NO_MEANINGFUL_INCREMENT",
+    "L": "POSITIVE_INCREMENT",
+    "reasoning": "The controller zeroes its task-hidden state at every legitimate stage change, so a repaired ledger with a zeroed task-hidden state is a state it has been trained on. The mission text, the target binding and the Toggle bias are all derived from the ledger, so restoring the task-hidden state under a wrong ledger cannot redirect the agent.",
+    "status": "A prediction from reading the source, not a result. It has no weight in the decision rule."
+  },
+  "authorization": {
+    "granted": [
+      "create new files under the three route directories",
+      "edit recalc.py, state_core.py and the route test file",
+      "update current pointers in the five entry files at each gate change",
+      "load the frozen controller and build the frozen carrier",
+      "run the dev regression run once and the fresh formal run once, exactly as frozen"
+    ],
+    "not_granted": [
+      "training or any new checkpoint",
+      "a second task, a second controller, extra arms, extra seeds, a changed horizon",
+      "editing paper/, old results, old candidates, old preregistrations, old locks, or CP9R files",
+      "paper drafting or any submission material",
+      "SHA-256 manifests",
+      "reading chat logs, D:\\CodexHome or D:\\CodexRecovery",
+      "git reset, git clean, or deleting or overwriting existing results"
+    ],
+    "max_duration_hours": 9
+  }
+}

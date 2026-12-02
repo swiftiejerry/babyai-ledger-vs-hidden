@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "babyai-ledger-vs-hidden"
+version = "1.0.0"
+description = "Disentangling Explicit Progress Ledgers from Recurrent Hidden-State Restoration under Controlled Faults: A Counterfactual Diagnostic in Sequential Decision Agents"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Dian-Dian Zuo", email = "1120230636@smbu.edu.cn"}
+]
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "matplotlib>=3.7",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,23 @@
+{
+  "schema": "v4_formal_budget_stop_completion_receipt",
+  "written_at": "2026-11-13T14:23:09.9906065+08:00",
+  "controller": "C2",
+  "prior_decision_receipt": "logs/C2_formal_resume2_budget_stop.json",
+  "stop_action_completed": true,
+  "python_pid": 48664,
+  "wrapper_pid": 74944,
+  "last_ledger_event": "transitions",
+  "last_ledger_elapsed_seconds": 5877.124999999942,
+  "last_ledger_transitions": 1699209,
+  "last_seed": 663315,
+  "opportunity_files": 428,
+  "recent_rate_transitions_per_second": 239.65055197055898,
+  "transitions_per_seed_estimate": 76.93846976993045,
+  "remaining_transitions_estimate": 2983641.4296415197,
+  "predicted_total_seconds": 18327.091858444983,
+  "threshold_seconds": 17100,
+  "hard_cap_seconds": 18000,
+  "failure_receipts": [],
+  "final_receipt_exists": false,
+  "python_and_wrapper_processes_absent": true
+}

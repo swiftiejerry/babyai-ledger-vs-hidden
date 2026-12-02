@@ -1,0 +1,152 @@
+{
+  "schema": "babyai_v4_seed_ledger_addendum_v1",
+  "written_at": "2026-11-12",
+  "written_by": "independent_reviewer",
+  "supplements": "docs/babyai_v4_state_component_replication_2026-11-12/SEED_LEDGER_V4_2026-11-12.json",
+  "applies_to": "docs/babyai_v4_state_component_replication_2026-11-12/SUPERVISOR_FROZEN_SUPPLEMENT_V4_2026-11-12.json",
+  "segments": [
+    {
+      "id": "700000_719999",
+      "range": [700000, 719999],
+      "status": "USED",
+      "recorded_uses": [
+        {
+          "id": "reset_specificity_babyai_mini",
+          "planned_range": [710000, 710383],
+          "observed_environment_seed_range": [710000, 710165],
+          "observed_counts": {"blind_support_scan_seeds": 166, "eligible_opportunities": 24, "outcome_episodes": 96},
+          "purpose": "BabyAI reset-specificity mini; scan and episode seeds are recorded in the result directory.",
+          "sources": [
+            "docs/babyai_v2_state_component_ablation_2026-11-07/SEED_LEDGER_V3_2026-11-11.json:23",
+            "tools/run_reset_specificity_mini_2026_10_31.py:98-106,270",
+            "docs/babyai_vspr_goal_audit_2026-10-26/recheck_2026-10-28/CLAIM_REVIEW_AND_NEXT_TEST_2026-10-31_ZH.md:89,104",
+            "results/babyai_vspr_broute/RESET_SPECIFICITY_MINI_2026-10-31/summary.json (24 paired seeds, episode_count=96)",
+            "results/babyai_vspr_broute/RESET_SPECIFICITY_MINI_2026-10-31/support_710000.jsonl"
+          ]
+        },
+        {
+          "id": "recurrent_trace_and_hidden_diagnostic_runs",
+          "planned_ranges": [[710000, 710007], [711000, 712999], [715000, 716999]],
+          "observed_ranges": [[710000, 710007], [711000, 712999], [715000, 716999]],
+          "observed_counts": {"trace_rows_for_711000_712999": 250475, "trace_rows_for_715000_716999": 236187},
+          "purpose": "Recurrent-trace smoke/qualification and two delayed-hidden diagnostic source traces. These are environment-source seed rows in addition to the separate BabyAI reset mini.",
+          "sources": [
+            "experiments/exact_recurrent_trace_carrier_qualification_2026_08_18/runner.py:78-86",
+            "experiments/exact_recurrent_trace_carrier_qualification_2026_08_18/qualification_v1/TRACE.npz (seed-named array 711000..712999)",
+            "experiments/exact_recurrent_trace_carrier_qualification_2026_08_18/smoke_v1/TRACE.npz (seed-named array 710000..710007)",
+            "experiments/fresh_control_aware_recurrent_trace_qualification_2026_08_18/core.py:61-63",
+            "experiments/fresh_control_aware_recurrent_trace_qualification_2026_08_18/qualification_v1/TRACE.npz (seed-named array 715000..716999)",
+            "experiments/fresh_trace_delayed_hidden_causality_diagnostic_2026_08_18/core.py:55-56",
+            "experiments/scalar_exact_delayed_hidden_causality_diagnostic_2026_08_18/core.py:55-56",
+            "experiments/scalar_exact_v2_delayed_hidden_causality_diagnostic_2026_08_18/core.py:55-56"
+          ]
+        },
+        {
+          "id": "derived_p5_simulation_seed",
+          "source_seed_values": [2024, 2025, 2026],
+          "derived_environment_seed_values": [702024, 702025, 702026],
+          "purpose": "The code passes seed+700000 into trajectory simulation; these derived values also fall inside this block.",
+          "sources": ["experiments/p5_direction_gate/probe_trajectory_side_identifiability.py:45,267-275"]
+        }
+      ],
+      "notes": "The entire 20000-seed block is USED because recorded uses intersect it. This does not imply that every seed from 700000 through 719999 was run."
+    },
+    {
+      "id": "720000_739999",
+      "range": [720000, 739999],
+      "status": "CLEAN",
+      "recorded_uses": [],
+      "excluded_numeric_coincidences": [
+        {
+          "value": 727751,
+          "source": "docs/research_topic_selection/write_access_sidecar_qualification_2026-08-01/BOUNDARY_AUDIT.json:22",
+          "kind": "new_full_text_pdf_bytes",
+          "why_not_a_seed": "The field explicitly records a PDF byte count."
+        },
+        {
+          "values": [721359, 721585],
+          "source": "results/babyai_vspr_broute/RESET_SPECIFICITY_MINI_2026-10-31/RESOURCES.jsonl:66-67",
+          "kind": "output_bytes",
+          "why_not_a_seed": "Both values are output_bytes metrics, not seed fields."
+        },
+        {
+          "source": "docs/babyai_v4_state_component_replication_2026-11-12/SUPERVISOR_FROZEN_SUPPLEMENT_V4_2026-11-12.json:31",
+          "kind": "planned_fallback_range",
+          "why_not_a_seed": "The proposed block is a self-reference in the frozen supplement; no V4 execution result exists."
+        }
+      ]
+    }
+  ],
+  "training_seed_subranges": [
+    {
+      "train_seed": 270001,
+      "derived_rng_values": [270001, 270002, 270003],
+      "status": "NO_PRIOR_SEED_USE_FOUND",
+      "purpose_checked": "Potential V4 Python/model/expert/recovery RNG streams; these are proposed controller-training values, not environment seed rows.",
+      "search_result": "No recorded uses in current repository code, config or docs, except the frozen V4 proposal itself."
+    },
+    {
+      "train_seed": 270011,
+      "derived_rng_values": [270011, 270012, 270013],
+      "status": "NO_PRIOR_SEED_USE_FOUND",
+      "purpose_checked": "Potential V4 Python/model/expert/recovery RNG streams; these are proposed controller-training values, not environment seed rows.",
+      "search_result": "No recorded uses in current repository code, config or docs, except the frozen V4 proposal itself."
+    },
+    {
+      "train_seed": 270021,
+      "derived_rng_values": [270021, 270022, 270023],
+      "status": "NO_PRIOR_SEED_USE_FOUND",
+      "purpose_checked": "Potential V4 Python/model/expert/recovery RNG streams; these are proposed controller-training values, not environment seed rows.",
+      "search_result": "No recorded uses in current repository code, config or docs, except the frozen V4 proposal itself."
+    },
+    {
+      "train_seed": 270031,
+      "derived_rng_values": [270031, 270032, 270033],
+      "status": "NO_PRIOR_SEED_USE_FOUND",
+      "purpose_checked": "Potential V4 Python/model/expert/recovery RNG streams; these are proposed controller-training values, not environment seed rows.",
+      "search_result": "No recorded uses in current repository code, config or docs, except the frozen V4 proposal itself."
+    }
+  ],
+  "training_value_numeric_coincidences": [
+    {
+      "value": 270003,
+      "source": "results/babyai_v2_state_component_ablation_2026_11_07/V3_FRESH_FACTORIAL_2026_11_11/BUDGET_LEDGER.jsonl:14227",
+      "field": "cumulative_transitions",
+      "why_not_a_seed": "The JSON field is cumulative_transitions; the separate environment seed on that same record is 558322. It is not a byte count and not a seed use."
+    },
+    {
+      "value": 270031,
+      "source": "results/babyai_v2_state_component_ablation_2026_11_07/V3_FRESH_FACTORIAL_2026_11_11/BUDGET_LEDGER.jsonl:14229",
+      "field": "cumulative_transitions",
+      "why_not_a_seed": "The JSON field is cumulative_transitions; the separate environment seed on that same record is 558323. It is not a byte count and not a seed use."
+    }
+  ],
+  "crosscheck_600000_619999": {
+    "verdict": "CONFIRMED_USED",
+    "uses_reviewed": [
+      "CP7 baseline 600000..600047, CP7 scan 610000..610064",
+      "CP8 repair scan 611000..611023 and formal scan 611000..611193 with 48 formal opportunity seeds",
+      "CP9 clean episodes 613000..613011",
+      "CP9R V3 mini scan 614000..614167 with 48 opportunities",
+      "CP9R confirmation scan 615000..615479 with 144 opportunities"
+    ],
+    "sources": "These ranges and evidence files agree with SEED_LEDGER_V4_2026-11-12.json segment 600000_619999."
+  },
+  "methods": [
+    "Applied the V3 ledger's text, interval, explicit-code-arithmetic, NPZ seed-array and reachable-Git-history methods to 700000..719999, 720000..739999, and the four proposed training-seed triples. The prior read-only scan traversed 7594 repository text files (1691935539 bytes), excluded archive/ and _runtime/, skipped model weights, and recorded 8 transient file-open errors.",
+    "Targeted direct reads of V3 ledger entries and reset-specificity/recurrent-trace contracts, seed arrays, and actual result metadata verified that 710000..716999 and derived 702024..702026 have recorded uses.",
+    "All 104 .npz/.npy files were read with allow_pickle=False; no seed-named array intersects 720000..739999 or any of the proposed 270xxx triples. No model checkpoint was opened.",
+    "Searched all 19 reachable Git commits for 7xxxxx literals and the exact proposed 270xxx values. No seed-context occurrence of the fallback block or new training triples was found in history. The only exact 270003 and 270031 matches found in the current tree are the cumulative_transitions metrics documented above."
+  ],
+  "not_covered": [
+    "archive/ and _runtime/ were not traversed; large raw/regenerable assets in those trees are not included.",
+    "Model weights and unparsed binary formats were not opened. In particular, .pt/.pth/.ckpt, PDF, ZIP members, msgpack, ocdbt, bin, images and extensionless binary records remain unexamined.",
+    "Third-party RNG internals, unrecorded process-local values, deleted files absent from reachable Git history, other workspaces/drives, D:/CodexHome, D:/CodexRecovery, temporary directories and chat logs were not searched.",
+    "The text walk encountered 8 transient file-open errors during concurrent workspace changes; those entries could not be included. CLEAN means no prior recorded use was found by the listed methods, not that no process ever generated those values."
+  ],
+  "selection_result": {
+    "700000_719999": "USED",
+    "lowest_checked_clean_fallback": [720000, 739999],
+    "status": "CLEAN"
+  }
+}

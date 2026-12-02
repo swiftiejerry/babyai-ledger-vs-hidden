@@ -1,0 +1,29 @@
+% Requires \usepackage{booktabs,graphicx,array}
+\begin{table*}[t]
+\centering
+\caption{Five-controller quantitative ledger and stopping boundaries.}
+\label{tab:five-controllers}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{2.65cm} l >{\raggedright\arraybackslash}p{1.2cm} r r r r r r r r l >{\raggedright\arraybackslash}p{3.2cm}@{}}
+\toprule
+Controller & Status & Contrast & Arms & $n_{\mathrm{paired}}$ & a & b & c & d & Estimate (pp) & CP lower (pp) & CP upper (pp) & McNemar $p$ & Frozen category \\
+\midrule
+C1 & VALID\_\allowbreak{}RUN & L (11 vs 01) & 11 vs 01 & 1,000 & 869 & 0 & 71 & 60 & +86.9 & +82.9237 & +89.8087 & 5.08e-262 & POSITIVE\_\allowbreak{}INCREMENT \\
+C1 & VALID\_\allowbreak{}RUN & H (11 vs 10) & 11 vs 10 & 1,000 & 0 & 13 & 940 & 47 & -1.3 & -2.7082 & +0.1245 & 2.44e-04 & NO\_\allowbreak{}MEANINGFUL\_\allowbreak{}INCREMENT \\
+C1 & VALID\_\allowbreak{}RUN & S (Nz vs N) & Nz vs N & 1,000 & 7 & 0 & 970 & 23 & +0.7 & -0.4523 & +1.8525 & 0.015625 & NO\_\allowbreak{}EFFECT\_\allowbreak{}WITHOUT\_\allowbreak{}FAULT \\
+C3 & VALID\_\allowbreak{}RUN & L (11 vs 01) & 11 vs 01 & 1,000 & 770 & 4 & 113 & 113 & +76.6 & +71.5645 & +80.6760 & 3.00e-223 & POSITIVE\_\allowbreak{}INCREMENT \\
+C3 & VALID\_\allowbreak{}RUN & H (11 vs 10) & 11 vs 10 & 1,000 & 0 & 48 & 883 & 69 & -4.8 & -7.0842 & -2.4425 & 7.11e-15 & JOINT\_\allowbreak{}WORSE \\
+C3 & VALID\_\allowbreak{}RUN & S (Nz vs N) & Nz vs N & 1,000 & 6 & 0 & 921 & 73 & +0.6 & -0.4970 & +1.7009 & 0.03125 & NO\_\allowbreak{}EFFECT\_\allowbreak{}WITHOUT\_\allowbreak{}FAULT \\
+C4 & VALID\_\allowbreak{}RUN & L (11 vs 01) & 11 vs 01 & 1,000 & 831 & 1 & 2 & 166 & +83.0 & +78.5836 & +86.3713 & 5.82e-248 & POSITIVE\_\allowbreak{}INCREMENT \\
+C4 & VALID\_\allowbreak{}RUN & H (11 vs 10) & 11 vs 10 & 1,000 & 11 & 14 & 822 & 153 & -0.3 & -2.4637 & +1.8707 & 0.69004 & NO\_\allowbreak{}MEANINGFUL\_\allowbreak{}INCREMENT \\
+C4 & VALID\_\allowbreak{}RUN & S (Nz vs N) & Nz vs N & 1,000 & 39 & 0 & 839 & 122 & +3.9 & +1.7313 & +6.0081 & 3.64e-12 & RESET\_\allowbreak{}HELPS\_\allowbreak{}WITHOUT\_\allowbreak{}FAULT \\
+\midrule
+C2 & INCOMPLETE / STOP\_\allowbreak{}BUDGET\_\allowbreak{}ESTIMATE & L/H/S & -- & 428/1,000 & \multicolumn{9}{c}{NA (Incomplete; not zero)} \\
+C0 & NOT\_\allowbreak{}RUN / INCOMPLETE; effect UNKNOWN & L/H/S & -- & 0 eligible (2,122 seeds) & \multicolumn{9}{c}{NA (0 eligible; not zero)} \\
+\bottomrule
+\end{tabular}
+}
+\parbox{\textwidth}{\scriptsize \textit{Notes.} Pairwise differences use frozen paired Clopper--Pearson bounds (one-sided $\alpha = 0.05/26$). a: treated-only win; b: comparator-only win; c: both succeed; d: both fail. C1/C3/C4 each use 1,000 paired opportunities and pass the reference-health ($\ge 750/1{,}000$) and fault-damage ($\Delta_{\mathrm{joint}} \ge 0.10$) gates; 11=R has 0 mismatches. C2 stopped at 428/1,000 under STOP\_BUDGET\_ESTIMATE; C0 scanned 2,122 seeds with 0 eligible opportunities. NA is not zero; C2/C0 are excluded from the replicated set. The $p$ values are exact two-sided McNemar tests; values below 0.001 are shown in scientific notation.}
+\end{table*}

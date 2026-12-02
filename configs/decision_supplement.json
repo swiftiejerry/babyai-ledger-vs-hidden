@@ -1,0 +1,67 @@
+{
+  "schema": "supervisor_frozen_supplement_v4_r2",
+  "written_at": "2026-11-12",
+  "written_by": "supervising session",
+  "applies_to": "docs/babyai_v4_state_component_replication_2026-11-12/SUPERVISOR_FROZEN_DECISIONS_V4_2026-11-12.json",
+  "supersedes": "docs/babyai_v4_state_component_replication_2026-11-12/SUPERVISOR_FROZEN_SUPPLEMENT_V4_2026-11-12.json (kept on disk unchanged; every value it set is restated or corrected here)",
+  "basis": [
+    "docs/babyai_v4_state_component_replication_2026-11-12/ADMISSION_REVIEW_V4_2026-11-12_ZH.md (ADMISSION_VERDICT: FINDINGS)",
+    "docs/babyai_v4_state_component_replication_2026-11-12/review_probes/admission_review_findings.json (F1-F5)",
+    "docs/babyai_v4_state_component_replication_2026-11-12/SEED_LEDGER_V4_ADDENDUM_2026-11-12.json",
+    "docs/babyai_v4_state_component_replication_2026-11-12/SUPERVISOR_ADMISSION_RULING_V4_2026-11-12_ZH.md"
+  ],
+  "outcome_blind_statement": "Written before any V4 outcome: no controller trained, no V4 environment run, results/babyai_v4_state_component_replication_2026_11_12/ absent. Changes: seed block for C4, family-wise tail, claim scope of S, and replication decision rules. No arm, sample size, health gate, category threshold or carrier rule changes.",
+  "precedence": "This file wins over SUPERVISOR_FROZEN_SUPPLEMENT_V4_2026-11-12.json and over SUPERVISOR_FROZEN_DECISIONS_V4_2026-11-12.json where they differ. The first supplement is superseded in full.",
+  "seed_blocks": {
+    "C0": [
+      620000,
+      639999
+    ],
+    "C1": [
+      640000,
+      659999
+    ],
+    "C2": [
+      660000,
+      679999
+    ],
+    "C3": [
+      680000,
+      699999
+    ],
+    "C4": [
+      720000,
+      739999
+    ],
+    "basis": "Seed ledger: 600000-619999 USED (CP7, CP8, CP9, CP9R); 620000-699999 CLEAN; addendum: 700000-719999 USED (reset-specificity mini and recurrent-trace seeds), 720000-739999 CLEAN. No further fallback inside this authorization; a block found USED later stops that controller pending a new ruling."
+  },
+  "training_seeds": {
+    "C1": 270001,
+    "C2": 270011,
+    "C3": 270021,
+    "C4": 270031,
+    "basis": "Spaced by 10 so the streams train_seed, +1, +2 of the five training runs are disjoint. The addendum found no recorded seed use of any of the four triples. Correction of the first supplement (F5): 270003 and 270031 appear in V3 BUDGET_LEDGER.jsonl as cumulative_transitions values, not byte counts and not seeds.",
+    "controller_ids": "v5_semantic_bound_train_seed_<n>",
+    "output": "results/babyai_v4_state_component_replication_2026_11_12/controllers/seed_<n>/"
+  },
+  "statistics": {
+    "family": "Every one-sided Clopper-Pearson bound computed in V4 inference: C1-C4 each H, L, S (2 bounds each) = 24, plus C0 S (2 bounds) = 26.",
+    "tail_alpha_per_bound": 0.0019230769230769232,
+    "tail_alpha_rule": "0.05 / 26, applied to every bound (Bonferroni over the whole V4 family).",
+    "power_basis": "Recomputed by the reviewer and the supervisor before any outcome: with V3-sized H discordance (a 0.1%, b 2.9%) at n=1000, P(JOINT_WORSE) is about 0.96 per controller and P(at least 3 of 4) about 0.99. n=1000 stays.",
+    "anchors_n1000": "CPupper(0,1000), CPlower(29,1000), CPupper(29,1000) at tail 0.05/26 are computed by the implementer, checked by the reviewer, and written into the execution lock before any run."
+  },
+  "claim_scope": {
+    "H_and_L": "Unchanged categories (JOINT_WORSE, POSITIVE_INCREMENT, NO_MEANINGFUL_INCREMENT, UNCERTAIN).",
+    "S": "S = mean(YNz - YN) is reported as a separate contextual effect: the effect of zeroing the task-hidden state on the no-fault path where the controller's own non-Toggle proposal is executed. Categories for S are unchanged. Because N/Nz and the fault arms differ in the executed action and therefore in every later observation, H and S are not on a matched path; comparing them does not identify a fault-by-reset interaction and does not identify a stale-intent mechanism (reviewer F3).",
+    "withdrawn": "The cross-controller label 'fault_specific' in the frozen file is withdrawn. No V4 result is described as fault-specific or as identifying stale intent. Descriptive statistics such as the share of failures ending in 100 consecutive Toggle actions may be reported as descriptions."
+  },
+  "replication_rules": {
+    "valid_controller": "A new controller is valid for a contrast when it trained once, passed its smoke, has complete accepted formal receipts for all 1000 opportunities, 11 equals R on every opportunity, and it passes the health gate. BLOCKED, UNHEALTHY or technically stopped controllers are not valid and are reported by status.",
+    "insufficient": "If fewer than 3 of the 4 new controllers are valid, the replication question is INSUFFICIENT_VALID_CONTROLLERS: neither replicated nor not replicated, and no claim that the V3 result is controller-specific may be made (reviewer F4).",
+    "H": "With at least 3 valid new controllers: REPLICATED if at least 3 are JOINT_WORSE on H; NOT_REPLICATED if at least 2 valid controllers are NO_MEANINGFUL_INCREMENT or POSITIVE_INCREMENT on H; otherwise INCONCLUSIVE. Only NOT_REPLICATED supports the statement that the V3 H result does not hold across training seeds.",
+    "L": "Same rule with POSITIVE_INCREMENT as the replicating category and JOINT_WORSE or NO_MEANINGFUL_INCREMENT as the contradicting categories.",
+    "S": "S is reported controller by controller (C0-C4) with counts of each category; no cross-controller claim beyond the counts.",
+    "C0": "C0 (the V3 controller) is reported alongside for H and L from V3 and is never counted toward replication."
+  }
+}

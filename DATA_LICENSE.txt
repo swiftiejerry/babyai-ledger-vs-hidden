@@ -1,0 +1,32 @@
+Data licence: Creative Commons Attribution 4.0 International (CC BY 4.0)
+=======================================================================
+
+Applies to:
+  - data/derived/*.csv and *.json
+  - data/receipts/**/*.json, *.jsonl, *.txt
+  - figures/*.eps, *.pdf, *.png, *.svg
+  - figures/tables/*.xlsx, *.tex
+
+You are free to share and adapt this material for any purpose, including
+commercially, provided that you give appropriate credit, provide a link to the
+licence, and indicate whether changes were made.
+
+Full licence text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+STATUS: [AUTHOR_REQUIRED: CONFIRM]
+The CC BY 4.0 choice is a proposal recorded in the 2026-11-25 statements
+package. It must be confirmed by the authors before submission. If a different
+licence is chosen, update this file, the README, and the Data Availability
+statement together.
+
+Scope notes
+-----------
+1. The derived tables are re-distributable summaries of the raw run receipts.
+   The raw per-step opportunity traces (about 5.7 GB) are NOT in this Git
+   repository; when deposited, they should carry the same licence unless a
+   different one is explicitly recorded in the archive metadata.
+2. Third-party software (MiniGrid 3.1.0, Gymnasium 1.4.0, PyTorch 2.5.1)
+   is not covered by this licence and remains under its own terms.
+3. The benchmark environment is generated deterministically from seeds. No
+   personal data, human-subject data, or third-party proprietary data is
+   included.

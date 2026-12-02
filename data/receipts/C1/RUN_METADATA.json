@@ -1,0 +1,98 @@
+{
+  "run_id": "V4_FORMAL_C1_2026_11_12",
+  "mode": "formal",
+  "controller_id": "C1",
+  "attempt": 1,
+  "implementation_revision": "V4_IMPL_2026_11_12_03",
+  "implementation_mtimes_ns": {
+    "runner.py": 1794491346250246600,
+    "state_core.py": 1794486029411006400,
+    "recalc.py": 1794488916699497500,
+    "stats.py": 1794488227637583200,
+    "train_controller.py": 1794468519249960500
+  },
+  "interpreter": "D:\\anaconda\\envs\\pytorch_gpu\\python.exe",
+  "runtime_versions": {
+    "torch": "2.5.1+cu121",
+    "gymnasium": "1.4.0",
+    "minigrid": "3.1.0"
+  },
+  "package_locations": {
+    "gymnasium": "C:\\Users\\Administrator\\AppData\\Roaming\\Python\\Python310\\site-packages\\gymnasium",
+    "minigrid": "C:\\Users\\Administrator\\AppData\\Roaming\\Python\\Python310\\site-packages\\minigrid"
+  },
+  "BABYAI_DONE_ACTIONS_set": false,
+  "cudnn_deterministic": false,
+  "cudnn_benchmark": false,
+  "cudnn_note": "recorded as found; the runner does not change these settings",
+  "device": "cuda",
+  "checkpoint_metadata": {
+    "schema": "explicit_target_binding_checkpoint_v5",
+    "policy": "semantic_bound",
+    "config": {
+      "navigation_dim": 128,
+      "task_dim": 64,
+      "target_embedding_dim": 16,
+      "batch_size": 16,
+      "expert_epochs": 50,
+      "recovery_epochs": 12,
+      "learning_rate": 0.0003,
+      "recovery_learning_rate": 0.0001,
+      "weight_decay": 1e-05,
+      "gradient_clip": 1.0,
+      "initial_binding_scale": 4.0,
+      "train_seed": 270001
+    },
+    "source_hashes": {
+      "contract": "76ed16535ad5a4c472d0948a85cb9cdf028598dbada2dbfcaa8eaff7ad67e6e3",
+      "contracts": "1bf52b70a84392497d590d860b1c80fe46c90b36e97f5303ea557cb2d056bcb4",
+      "model": "a22d497a260defd8c8a6d2e47251b7f861487bcd277a5ddaf31d5362cb282938",
+      "training": "d314500238751c0df6cff48b45fcc376fbb61b23dbf446cacb1b03082fa84f7a",
+      "statistics": "6be41b33165876ce8ea29f1d4c3f0c1382dfebbdf8aefacb473e2fd118e8a8b2",
+      "engineering": "c0c843619fed28aa28296a9f8ac1d2d47d521d40c4a57edae108c749ac769860",
+      "pipeline": "970bf4fbeb55b242d341a501364f890be1cb2eedebfb8ed0222ba5ac46592119",
+      "tests": "fdfb96af25382206df1564e0a65e271db0b9a917fdbcc868dc2706f1330ad390",
+      "engineering_summary": "0b5434a0f96dbae93805d8af32008671f2dcfa62b9fae048679ee36143be5bf9",
+      "engineering_causal_audit": "2f4999c5365e3145fc9ccbd3767760af6ae425a1144045bd6dd9d91a9444c8e6",
+      "expert_demonstrations": "9f3a59de9702e5037adaf7b49738d2cc8f3257901023e27af11238320455bcbe",
+      "recovery_round_1": "e66e63246a84cd6bb2fb9e8e169024ff1845b84e59b00fde6fbf99e54d61f33c",
+      "recovery_round_2": "c534eb2af673efa350ecaeb5ae624775ad5cc9521e0a3149a5c3cc1ad9807526",
+      "recovery_data_schema": "6ea8b8207670c838efe48912135d27bd2c80f03a744c4a21521ffe3422141079",
+      "minigrid_open_task": "f70e89515eae121c7a95e8beea3b96b49d6534e1fc01e732f84ec691f0fb56d4",
+      "minigrid_verifier": "5917349e31584757a2b7f225cf27e2ab3e7286934e2e1eb35973082ce122d5cd",
+      "minigrid_constants": "5e82c8765064461001b8a5e07b2c5f693ce65297418755a11d7917dacbd204ac"
+    },
+    "protocol_sha256": "0661df990c6089d00cafd1c4eda2eed88370dcb943d0dec062150d16819a9522",
+    "initial_state_sha256": "ceda158aa921290243db9a1a40d317af392353a0cb6c7ff9e22c7a354fd4068a",
+    "parameter_count": 365944,
+    "expert_demonstration_sha256": "9f3a59de9702e5037adaf7b49738d2cc8f3257901023e27af11238320455bcbe",
+    "expert_trajectory_count": 800,
+    "recovery_trajectory_hashes": {
+      "round_01": "e66e63246a84cd6bb2fb9e8e169024ff1845b84e59b00fde6fbf99e54d61f33c",
+      "round_02": "c534eb2af673efa350ecaeb5ae624775ad5cc9521e0a3149a5c3cc1ad9807526"
+    },
+    "recovery_trajectory_count": 40,
+    "training_seconds": 288.4815583229065
+  },
+  "candidate": "docs/babyai_v4_state_component_replication_2026-11-12/CANDIDATE_V4_R3_2026-11-12.json",
+  "frozen_contract": "docs/babyai_v4_state_component_replication_2026-11-12/SUPERVISOR_FROZEN_DECISIONS_V4_2026-11-12.json",
+  "execution_lock": "docs/babyai_v4_state_component_replication_2026-11-12/EXECUTION_LOCK_V4_2026-11-12.json",
+  "arm_order": [
+    "00",
+    "10",
+    "01",
+    "11",
+    "R",
+    "N",
+    "Nz"
+  ],
+  "prefix_float_tolerance": null,
+  "seed_block": [
+    640000,
+    659999
+  ],
+  "seed_block_source": "PRIMARY",
+  "data_use": "fresh_formal_inference",
+  "training_steps": 0,
+  "paper_drafting_authorized": false
+}

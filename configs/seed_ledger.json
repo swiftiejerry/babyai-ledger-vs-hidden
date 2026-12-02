@@ -1,0 +1,267 @@
+{
+  "schema": "babyai_v4_seed_ledger_v1",
+  "written_at": "2026-11-12",
+  "written_by": "independent_reviewer",
+  "repository": "D:/AI-Scientist-v2/when-memory-hurts-publish",
+  "candidate_pool": [600000, 699999],
+  "candidate_pool_verdict": "PARTIALLY_USED",
+  "segments": [
+    {
+      "id": "600000_619999",
+      "range": [600000, 619999],
+      "status": "USED",
+      "recorded_uses": [
+        {
+          "id": "cp7_baseline_and_scan",
+          "planned_ranges": [[600000, 600047], [610000, 610899]],
+          "observed_seed_ranges": [[600000, 600047], [610000, 610064]],
+          "observed_counts": {"baseline_seed_rows": 48, "scan_seed_rows": 65},
+          "purpose": "CP7 baseline pair and opportunity scan",
+          "sources": [
+            "docs/babyai_cp7_policy_aligned_confirmation_2026-11-03/cp7_runner.py:19-20",
+            "docs/babyai_cp7_policy_aligned_confirmation_2026-11-03/cp7_results/BASELINE_RESULTS.jsonl (48 unique seeds)",
+            "docs/babyai_cp7_policy_aligned_confirmation_2026-11-03/cp7_results/BLIND_SCAN.json (65 seeds, 610000..610064)",
+            "docs/babyai_cp7_policy_aligned_confirmation_2026-11-03/TERRA_FINAL_REPORT_ZH.md:23"
+          ]
+        },
+        {
+          "id": "cp8_repair_and_formal_scan",
+          "planned_ranges": [[611000, 611099], [611000, 611899]],
+          "observed_seed_ranges": [[611000, 611023], [611000, 611193]],
+          "observed_counts": {"repair_scan_seeds": 24, "formal_scan_seeds": 194, "formal_opportunity_seeds": 48},
+          "purpose": "CP8 bounded repair scan and formal scan/replay",
+          "sources": [
+            "docs/babyai_cp8_replay_contract_repair_2026-11-03/cp8_runner.py:3-4,20-21",
+            "docs/babyai_cp8_replay_contract_repair_2026-11-03/CP8_PREREGISTRATION_ZH.md:9,13-14",
+            "results/babyai_vspr_broute/CP8_replay_contract_repair_2026_11_03/FORMAL_SCAN.json (194 unique seeds, 611000..611193)",
+            "results/babyai_vspr_broute/CP8_replay_contract_repair_2026_11_03/FORMAL_RECOVERY.jsonl (48 unique opportunity seeds)"
+          ]
+        },
+        {
+          "id": "cp9_clean_continuation",
+          "planned_range": [613000, 613019],
+          "observed_range": [613000, 613011],
+          "observed_count": 12,
+          "purpose": "CP9 clean continuation episodes",
+          "sources": [
+            "docs/babyai_cp9_carrier_feasibility_2026-11-03/cp9_clean_continuation_runner.py:37",
+            "docs/babyai_cp9_carrier_feasibility_2026-11-03/TERRA_FINAL_RECEIPT.json:85"
+          ]
+        },
+        {
+          "id": "cp9r_visible_invalid_toggle_mini",
+          "planned_range": [614000, 614511],
+          "observed_range": [614000, 614167],
+          "observed_counts": {"scan_rollouts": 168, "opportunity_seeds": 48},
+          "purpose": "CP9R V3 visible-invalid-toggle mini; formal training seed recorded separately as 260712",
+          "sources": [
+            "docs/babyai_cp9r_recovery_mechanism_decision_2026-11-03/cp9r_action_guard_runner_v3.py:56-59",
+            "docs/babyai_cp9r_recovery_mechanism_decision_2026-11-03/TERRA_FINAL_RECEIPT.json:65",
+            "results/babyai_vspr_broute/CP9R_visible_invalid_toggle_action_guard_v3_2026_11_04/scan_rollouts.jsonl (168 unique seeds, 614000..614167)",
+            "results/babyai_vspr_broute/CP9R_visible_invalid_toggle_action_guard_v3_2026_11_04/episodes.jsonl (48 unique opportunity seeds)"
+          ]
+        },
+        {
+          "id": "cp9r_action_guard_confirmation",
+          "planned_range": [615000, 616023],
+          "observed_range": [615000, 615479],
+          "observed_counts": {"scan_rollouts": 480, "opportunity_seeds": 144},
+          "purpose": "CP9R confirmation scan and three-arm episodes",
+          "sources": [
+            "docs/babyai_cp9r_action_guard_confirmation_2026-11-04/cp9r_action_guard_runner_confirmation_v1.py:52-55",
+            "docs/babyai_cp9r_action_guard_confirmation_2026-11-04/TERRA_FINAL_RECEIPT.json:20,80",
+            "results/babyai_vspr_broute/CP9R_action_guard_confirmation_2026_11_04/scan_rollouts.jsonl (480 unique seeds, 615000..615479)",
+            "results/babyai_vspr_broute/CP9R_action_guard_confirmation_2026_11_04/episodes.jsonl (144 unique opportunity seeds)"
+          ]
+        }
+      ],
+      "notes": "The entire 20000-seed segment is USED because several subranges have recorded environment use; this does not mean every seed in the segment was run."
+    },
+    {
+      "id": "620000_639999",
+      "range": [620000, 639999],
+      "status": "CLEAN",
+      "recorded_uses": [],
+      "in_pool_mentions_not_uses": [
+        {
+          "source": "docs/babyai_v4_state_component_replication_2026-11-12/SUPERVISOR_FROZEN_DECISIONS_V4_2026-11-12.json:74-75",
+          "what_it_is": "The V4 proposed C1 block, a self-reference in the route plan; no V4 scan or results directory existed during this review."
+        },
+        {
+          "source": "docs/babyai_v2_state_component_ablation_2026-11-07/MULTI_CONTROLLER_FEASIBILITY_V3_2026-11-12_ZH.md:54",
+          "what_it_is": "A suggested future allocation (616000..631999), not an adopted runner range or result."
+        },
+        {
+          "source": "docs/babyai_manuscript_internal_draft/NPL_FORMAT_PREPARATION_2026-11-01/main.log:1064",
+          "what_it_is": "626502 words of TeX memory, not a seed."
+        },
+        {
+          "source": "docs/babyai_v2_state_component_ablation_2026-11-07/review_probes/lit_round2/2608.14380.txt:689",
+          "what_it_is": "637637 is a literature-text count, not a seed."
+        }
+      ]
+    },
+    {
+      "id": "640000_659999",
+      "range": [640000, 659999],
+      "status": "CLEAN",
+      "recorded_uses": [],
+      "in_pool_mentions_not_uses": [
+        {
+          "source": "docs/babyai_v4_state_component_replication_2026-11-12/SUPERVISOR_FROZEN_DECISIONS_V4_2026-11-12.json:78-79",
+          "what_it_is": "The V4 proposed C2 block, a self-reference in the route plan; no V4 scan or results directory existed during this review."
+        },
+        {
+          "source": "docs/babyai_manuscript_internal_draft/NPL_FORMAT_PREPARATION_2026-11-01/main.log:1066",
+          "what_it_is": "653203 words of TeX font information, not a seed."
+        },
+        {
+          "source": "docs/babyai_v2_state_component_ablation_2026-11-07/review_probes/lit_round2/2608.14380.txt:581,660",
+          "what_it_is": "640640 is a literature-text task count, not a seed."
+        }
+      ]
+    },
+    {
+      "id": "660000_679999",
+      "range": [660000, 679999],
+      "status": "CLEAN",
+      "recorded_uses": [],
+      "in_pool_mentions_not_uses": [
+        {
+          "source": "docs/babyai_v4_state_component_replication_2026-11-12/SUPERVISOR_FROZEN_DECISIONS_V4_2026-11-12.json:82-83",
+          "what_it_is": "The V4 proposed C3 block, a self-reference in the route plan; no V4 scan or results directory existed during this review."
+        },
+        {
+          "source": "docs/babyai_v2_state_component_ablation_2026-11-07/review_probes/lit_round2/2608.14380.txt:710",
+          "what_it_is": "656656 is a literature-text count, not a seed."
+        }
+      ]
+    },
+    {
+      "id": "680000_699999",
+      "range": [680000, 699999],
+      "status": "CLEAN",
+      "recorded_uses": [],
+      "in_pool_mentions_not_uses": [
+        {
+          "source": "docs/babyai_v4_state_component_replication_2026-11-12/SUPERVISOR_FROZEN_DECISIONS_V4_2026-11-12.json:86-87",
+          "what_it_is": "The V4 proposed C4 block, a self-reference in the route plan; no V4 scan or results directory existed during this review."
+        },
+        {
+          "source": "docs/babyai_v4_state_component_replication_2026-11-12/CANDIDATE_V4_2026-11-12.json:62",
+          "what_it_is": "A self-reference to the proposed 600000..699999 pool, not recorded execution."
+        }
+      ]
+    }
+  ],
+  "development_range": {
+    "range": [550000, 550482],
+    "status": "USED",
+    "purpose": "Previously used for V2 formal task-success confirmation and V3 development regression; it is not a fresh inference roster.",
+    "observed_uses": [
+      {
+        "id": "v2_formal_confirmation",
+        "range": [550000, 550482],
+        "observed_count": 483,
+        "eligible_opportunities": 48,
+        "sources": [
+          "tools/babyai_observation_grounded_rollback_confirmation_2026_11_02.py:26",
+          "docs/babyai_observation_rollback_confirmation_2026-11-02_v2/PREREGISTRATION_ZH.md:32",
+          "results/babyai_vspr_broute/OBSERVATION_GROUNDED_ROLLBACK_TASK_SUCCESS_2026_11_02_V2/BLIND_OPPORTUNITY_SCAN.json",
+          "docs/babyai_observation_rollback_confirmation_2026-11-02_v2/FINAL_VERDICT_2026-11-02_ZH.md:40"
+        ]
+      },
+      {
+        "id": "n2_natural_toggle_reconstruction",
+        "planned_range": [550000, 550899],
+        "observed_range": [550000, 550146],
+        "observed_count": 147,
+        "purpose": "Separate N2 controller reconstruction scan; overlaps the V2/V3 development block and is not new V4 inference evidence.",
+        "sources": [
+          "results/babyai_new_reconstruction_natural_toggle_2026_11_03/natural_toggle_runner.py:21",
+          "results/babyai_new_reconstruction_natural_toggle_2026_11_03/natural_toggle_results/BLIND_OPPORTUNITY_SCAN.json"
+        ]
+      },
+      {
+        "id": "v3_development_regression",
+        "range": [550000, 550482],
+        "purpose": "Development-only reproduction of the V2 roster; its use does not make the roster fresh.",
+        "sources": [
+          "docs/babyai_v2_state_component_ablation_2026-11-07/SUPERVISOR_FROZEN_DECISIONS_V3_2026-11-11.json:74",
+          "docs/babyai_v2_state_component_ablation_2026-11-07/EXECUTION_LOCK_V3_2026-11-11.json:108-109",
+          "results/babyai_v2_state_component_ablation_2026_11_07/V3_DEV_REGRESSION_2026_11_11/BLIND_OPPORTUNITY_SCAN.json"
+        ]
+      }
+    ],
+    "inference_use_check": "USED: the exact range was used in V2 formal confirmation; it must not be represented as development-only or fresh for confirmatory inference."
+  },
+  "training_seed_conflicts": {
+    "values": [260717, 260718, 260719, 260720],
+    "status": "CROSS_NAMESPACE_RNG_USES_FOUND",
+    "environment_seed_namespace": "No BabyAI environment-seed use for these four values was found in the inspected text, explicit code constants, or seed-named NPZ arrays. This does not mean the values have never been used as RNG seeds.",
+    "per_value": [
+      {
+        "value": 260717,
+        "status": "USED_AS_V5_TRAINING_DERIVED_RNG_SEED",
+        "purpose": "V5 training's expert RNG at config.train_seed + 1 when train_seed=260716.",
+        "sources": ["docs/babyai_v2_state_component_ablation_2026-11-07/SEED_LEDGER_V3_2026-11-11.json:17", "experiments/semantic_subgoal_memory_v5/pipeline.py:220"]
+      },
+      {
+        "value": 260718,
+        "status": "USED_AS_V5_TRAINING_DERIVED_AND_ANALYSIS_RNG_SEED",
+        "purpose": "V5 recovery RNG at config.train_seed + 2 when train_seed=260716; also RIFL descriptive bootstrap RNG.",
+        "sources": ["docs/babyai_v2_state_component_ablation_2026-11-07/SEED_LEDGER_V3_2026-11-11.json:17", "experiments/semantic_subgoal_memory_v5/pipeline.py:221", "experiments/rifl_artifact_reanalysis_2026_08_18/engine.py:224", "experiments/rifl_artifact_reanalysis_2026_08_18/FROZEN_CONTRACT.json:12"]
+      },
+      {
+        "value": 260719,
+        "status": "USED_AS_ANALYSIS_RNG_SEED",
+        "purpose": "RIFL paired bootstrap RNG.",
+        "sources": ["experiments/rifl_artifact_reanalysis_2026_08_18/engine.py:282"]
+      },
+      {
+        "value": 260720,
+        "status": "USED_AS_ANALYSIS_RNG_SEED",
+        "purpose": "RIFL transactional-versus-wrong-reset paired bootstrap RNG.",
+        "sources": ["experiments/rifl_artifact_reanalysis_2026_08_18/engine.py:347"]
+      }
+    ],
+    "interpretation": "These are recorded Python/analysis RNG uses, not recorded BabyAI environment episodes. Because V4 assigns the same integers as controller training seeds, the reused values must remain visible as cross-namespace RNG collisions; this audit does not decide whether the frozen training plan should change."
+  },
+  "methods": [
+    "Read SEED_LEDGER_V3_2026-11-11.json methods and not_covered, then applied a V4 read-only survey. Strict repository text scan covered 7594 text-like files and 1691935539 bytes; 8 transient file-open errors were recorded. Matching included standalone six-digit values, seed-named integer fields, written intervals, Python range() calls, explicit seed arithmetic hints and filename/directory values.",
+    "The scan skipped archive/ and _runtime/ trees to avoid large regenerable/raw-output collections. The V4 route itself was searched; its own frozen ranges and candidate statements were classified as self-references, not uses.",
+    "Parsed integer arrays in 104 .npz/.npy files with NumPy allow_pickle=False; examined seed-named arrays. No seed-named array contained a value in 550000..550482 or 600000..699999. No .pt/.pth/.ckpt file was opened.",
+    "Searched 19 reachable Git commits for matching literals in text/code file types. Git history added no seed-context use beyond the current-tree evidence listed above; metric/decimal literal matches were not treated as seeds.",
+    "Targeted the BabyAI CP7/CP8/CP9/CP9R runner constants and text receipts, V2/V3 scan records, V3 seed ledger, V5 training-seed contract, and code using seed + 920000 or seed * 10000 + episode. No runtime was run and no environment, model, checkpoint or RNG was instantiated."
+  ],
+  "not_covered": [
+    "The entire archive/ and _runtime/ trees were skipped. Large regenerable results or records kept only in those locations were not searched.",
+    "Binary formats other than seed-named NPZ arrays were not parsed: .pt/.pth/.ckpt, PDF, msgpack, ocdbt, bin, images, compiled objects, ZIP members and extensionless/NUL-containing files. Checkpoint contents remain unopened.",
+    "The repository text scan recorded 8 transient file-open errors during concurrent workspace changes; inaccessible/deleted entries could not be read. The scanner also recorded 13 .pt files and other excluded binary files, none opened.",
+    "Only arithmetic visible in repository code was reviewed. Seeds generated inside third-party libraries, unrecorded runtime values, deleted files absent from reachable Git history, other drives, workspace paths outside this repository, D:/CodexHome, D:/CodexRecovery, user temporary directories and chat logs were not checked.",
+    "No seed-bearing V4 runtime outputs existed at review time; this ledger establishes recorded prior use within the inspected scope, not proof that a value was never generated elsewhere."
+  ],
+  "excluded_numeric_coincidences": [
+    {
+      "kind": "bytes_written",
+      "source": "results/babyai_v2_state_component_ablation_2026_11_07/V3_FRESH_FACTORIAL_2026_11_11/BUDGET_LEDGER.jsonl",
+      "why_not_a_seed": "Values such as 600105 and 601402 occur under output_bytes; parsed seed fields remain 551000..560451, so these are output-size counts, not environment seeds."
+    },
+    {
+      "kind": "training_timestep",
+      "source": "results/pobax_rocksample_causal_attribution/training_curve.csv",
+      "why_not_a_seed": "Values such as 600321 occur in the timestep column, not a seed column."
+    },
+    {
+      "kind": "font_memory_or_literature_count",
+      "sources": ["docs/babyai_manuscript_internal_draft/NPL_FORMAT_PREPARATION_2026-11-01/main.log", "docs/babyai_v2_state_component_ablation_2026-11-07/review_probes/lit_round2/2608.14380.txt"],
+      "why_not_a_seed": "Examples include 626502/653203 resource counts and 640640/656656/637637 literature text counts."
+    },
+    {
+      "kind": "v4_plan_self_reference",
+      "sources": ["docs/babyai_v4_state_component_replication_2026-11-12/CANDIDATE_V4_2026-11-12.json", "docs/babyai_v4_state_component_replication_2026-11-12/SUPERVISOR_FROZEN_DECISIONS_V4_2026-11-12.json", "docs/babyai_v4_state_component_replication_2026-11-12/EXECUTION_LOCK_V4_2026-11-12.json"],
+      "why_not_a_seed_use": "The ranges describe intended V4 blocks. No V4 scan or result directory existed when checked."
+    }
+  ],
+  "overall_boundary": "CLEAN means no prior recorded environment-seed use was found for that 20000-seed segment by the listed methods; it is not a universal guarantee. 600000..619999 is USED and cannot supply a fresh block. The development roster 550000..550482 was already used for V2 inference and V3 regression. Training seeds 260717..260720 have cross-namespace RNG-use conflicts documented above."
+}

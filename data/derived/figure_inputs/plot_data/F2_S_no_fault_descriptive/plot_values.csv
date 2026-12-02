@@ -1,0 +1,4 @@
+"controller","contrast","treated_arm","comparator_arm","paired_opportunities","estimate_proportion","lower_proportion","upper_proportion","estimate_pp","lower_pp","upper_pp","category","discordant_treated_only","discordant_comparator_only","success_treated","success_comparator"
+"C1","S","Nz","N","1000","0.007","-0.004522876619172353","0.018525245193382667","0.7000000000000001","-0.45228766191723524","1.8525245193382667","NO_EFFECT_WITHOUT_FAULT","7","0","977","970"
+"C3","S","Nz","N","1000","0.006","-0.00497048381307422","0.017009079463271355","0.6","-0.497048381307422","1.7009079463271355","NO_EFFECT_WITHOUT_FAULT","6","0","927","921"
+"C4","S","Nz","N","1000","0.039","0.01731348961707987","0.06008107054392328","3.9","1.7313489617079871","6.008107054392328","RESET_HELPS_WITHOUT_FAULT","39","0","878","839"

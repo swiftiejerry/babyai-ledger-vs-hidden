@@ -1,0 +1,27 @@
+% Requires \usepackage{booktabs,graphicx,array}
+\begin{table*}[t]
+\centering
+\caption{Online Resource Table S3: comparison of experimental contracts across ten related studies.}
+\label{tab:related-work}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}p{3.5cm} >{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}p{2.7cm}@{}}
+\toprule
+Work & Version / venue & State object & Intervention & Experimental unit / metric & Overlap with V4 & Decisive difference & Verification \\
+\midrule
+How Strongly Should Task State Influence an LLM Agent? & arXiv 2609.25686v1 & Assigned-project task graph; done bits and dependency edges & Transcript, checklist, directive and enforcement; missing done bit / dependency corruption; receipt-based repair & 128 paired episodes per cell; strict success and decision-point consistency & Explicit task-state corruption plus ledger repair & No BabyAI forced Toggle; no ledger $\times$ task-hidden factorial & Full text: official HTML, \S\S3.1--5.3 and Appendix D.4 \\
+RIR: Rollback the World, Keep the Reflection & arXiv 2609.18304v3 & LLM environment / trajectory plus reflection memory & Environment or trajectory rollback; reflection retention; component ablations & ALFWorld, ScienceWorld and GAIA success / reward / steps & Joint recovery and component comparison & Long-horizon LLM tasks, not BabyAI ledger $\times$ recurrent hidden & Full text: official HTML, \S\S4.3--5.3 and Tables 1--3 \\
+StateWise: Diagnosing and Repairing Persistent Operational State & arXiv 2610.05241v1 & Persistent operational state of coding agents & Counterfactual replanning and hierarchical resolver; typed evidence & 150 cases; overall correctness; component ablations & Pre-action state diagnosis and repair & No BabyAI / MiniGrid / RNN; no ledger $\times$ task-hidden split & Full text: official HTML, \S\S1, 5--7 \\
+AquaMend: Minimal Re-probing and Conditional Rollback & arXiv 2609.28973v3 & Embodied latent belief; probe--belief--action graph & Minimal re-probing plus conditional rollback & 32 paired scenarios; recovery and loss & Paired rollback under latent failure & Belief graph, not an explicit progress ledger & Abstract and official raw snapshot (abstract-level verification) \\
+ChronoMem: Version Control and Semantic Rollback & arXiv 2607.27773v1 & External agent memory versions & Semantic version selection and rollback & Version selection / QA / ROUGE & Memory rollback & Cross-session external memory, not single-interaction tracker and hidden & Full text: official HTML, \S\S3--5 \\
+AgentRewind: Recoverable Execution for Long-Horizon LLM Agents & arXiv 2608.14380v1 & Agent context and workspace & Synchronized context / workspace rollback; rewind memory & 50 paired continue-failure endpoints; 82 ablation tasks & Rollback plus component ablation & Workspace and context rollback, not BabyAI state components & Full text: official HTML, Tables 4--5 and method sections \\
+R2D2: Recurrent Experience Replay & ICLR 2019 & Recurrent RL hidden state & Zero-state, stored-state and burn-in & Replay sequences; Q-value discrepancy; DMLab / Atari & Recurrent state staleness and initialization & Training-time replay, not post-error recovery episodes & Published PDF (ICLR 2019), \S\S3, 5--6 and Appendix Fig. 6 \\
+RIPPLE & arXiv 2610.31276v1 & Coding-agent recovery process & Matched-prefix critique and recovery & 800 recoverable plus 400 non-deviating prefixes & Matched-prefix paired recovery & Coding tasks, not BabyAI ledger and hidden & Full text: official HTML, \S\S1, 3--5 and Limitations \\
+Memory or a Clock? & arXiv 2610.33816v1 & Recurrent LSTM hidden state vs time-step clock features & Step-wise hidden zeroing vs clock-augmented MLP and linear probing & XLand-MiniGrid success (95.0\% LSTM, 91.7\% MLP+clock, \textasciitilde{}67.0\% zeroed) & Tests hidden reset and challenges pure-memory interpretations & No post-fault fixed environment and no explicit ledger $\times$ task-hidden design & Full text (arXiv HTML, \S\S3.8, 5--7) \\
+From Faulty Memories to Corrected Actions & arXiv 2608.10502v2 & Persistent LLM memory store, plans and dependency graph & Dependency-guided selective rollback and replay vs full reset & 150 controlled tool-use fault cases and 50-case stress test & Selective rollback vs full reset comparison & External text-memory graph, not BabyAI progress ledger vs GRU hidden state & Full text (arXiv HTML, \S\S3--6) \\
+\bottomrule
+\end{tabular}
+}
+\parbox{\textwidth}{\scriptsize \textit{Notes.} Verification entries name the source and the sections, tables, or abstract level actually read; abstract-level entries are marked explicitly. Adjacent in scope but outside the ten-study matrix are Aborted but Not Forgotten (arXiv:2608.15939v1), which examines serving-cache retention after transcript rollback; Safe to Resume? (arXiv:2608.29381v1), which characterizes recovery-boundary risks; DeltaBox (arXiv:2605.22781), which studies sandbox-level snapshots; and ACRFence (arXiv:2603.20625), which targets access-control fencing. None shares the present explicit-ledger $\times$ recurrent-hidden paired contract. The matrix is a contract-difference table, not a claim that no related work exists.}
+\end{table*}

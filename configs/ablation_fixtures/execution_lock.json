@@ -1,0 +1,190 @@
+{
+  "schema": "babyai_v2_state_component_ablation_execution_lock_v3",
+  "written_at": "2026-11-11",
+  "written_by": "implementation session (second implementer)",
+  "revised_at": "2026-11-11, after the supervisor ruling on the admission review FINDINGS; before any model or environment ran",
+  "purpose": "Machine-readable form of SUPERVISOR_FROZEN_DECISIONS_V3_2026-11-11.json as tightened by SUPERVISOR_FROZEN_SUPPLEMENT_V3_2026-11-11.json. It adds no experiment value and changes none. Code reads numbers from here; it never parses the explanatory prose of the frozen file. A fixture asserts that every number below equals the frozen file or its supplement.",
+  "frozen_contract": "docs/babyai_v2_state_component_ablation_2026-11-07/SUPERVISOR_FROZEN_DECISIONS_V3_2026-11-11.json",
+  "frozen_supplement": "docs/babyai_v2_state_component_ablation_2026-11-07/SUPERVISOR_FROZEN_SUPPLEMENT_V3_2026-11-11.json",
+  "candidate_file": "docs/babyai_v2_state_component_ablation_2026-11-07/CANDIDATE_V3_R2_2026-11-11.json",
+  "preregistration_file": "docs/babyai_v2_state_component_ablation_2026-11-07/PREREGISTRATION_V3_2026-11-11_ZH.md",
+  "candidate_id": "babyai-v2-state-component-ablation-v3-r2-2026-11-11",
+  "candidate_identity_rule": "The runner compares the candidate record with candidate.candidate_id of the frozen supplement. The frozen file still names the first candidate in route.candidate_id; the supplement wins and the frozen file is not edited.",
+  "config_id": "V3_FROZEN_2026_11_11",
+  "results_root": "results/babyai_v2_state_component_ablation_2026_11_07",
+  "runs": {
+    "dev": {
+      "run_id": "V3_DEV_REGRESSION_2026_11_11",
+      "max_attempts": 3,
+      "attempt_run_ids": [
+        "V3_DEV_REGRESSION_2026_11_11",
+        "V3_DEV_REGRESSION_2026_11_11_ATTEMPT2",
+        "V3_DEV_REGRESSION_2026_11_11_ATTEMPT3"
+      ],
+      "attempt_rule": "Attempt N is started with `runner.py dev --attempt N`. Each attempt writes its own directory and earlier attempts are kept. Attempt N>1 requires the directory of attempt N-1 to exist. No resume in dev mode. A third failed attempt is STOP_PROTOCOL_REPAIR.",
+      "data_use": "development_only"
+    },
+    "formal": {
+      "run_id": "V3_FRESH_FACTORIAL_2026_11_11",
+      "attempt_run_ids": ["V3_FRESH_FACTORIAL_2026_11_11"],
+      "resume_rule": "`runner.py formal --resume` fills only missing opportunity files, never rewrites an existing file, continues the cumulative budget ledger, and stops if the rescan differs from the stored BLIND_OPPORTUNITY_SCAN.json in any row.",
+      "data_use": "fresh_formal_inference"
+    }
+  },
+  "arm_order": ["00", "10", "01", "11", "R"],
+  "executed_action_at_event": 5,
+  "state_after_restoration": {
+    "00": {"ledger": [2, 2], "navigation_hidden": "N_star", "task_hidden": "zero", "restores": []},
+    "10": {"ledger": [1, 1], "navigation_hidden": "N_star", "task_hidden": "zero", "restores": ["ledger"]},
+    "01": {"ledger": [2, 2], "navigation_hidden": "N_star", "task_hidden": "T_star", "restores": ["hidden"]},
+    "11": {"ledger": [1, 1], "navigation_hidden": "N_star", "task_hidden": "T_star", "restores": ["ledger", "hidden"]},
+    "R": {"ledger": [1, 1], "navigation_hidden": "N_star", "task_hidden": "T_star", "restores": []}
+  },
+  "legacy_equivalence": {
+    "00": "invalid_write_monitor_log_only",
+    "11": "invalid_write_auto_selective",
+    "R": "invalid_action_correct_tracker"
+  },
+  "controller": {
+    "path": "results/semantic_subgoal_memory_v5/checkpoints/semantic_bound/controller.pt",
+    "loader": "experiments.semantic_subgoal_memory_v5.model.load_checkpoint",
+    "controller_id": "v5_semantic_bound_train_seed_260716",
+    "file_size_bytes": 1476450,
+    "identity_reference_file": "results/babyai_vspr_broute/OBSERVATION_GROUNDED_ROLLBACK_TASK_SUCCESS_2026_11_02_V2/SUMMARY.json",
+    "identity_reference_key": "checkpoint_metadata",
+    "identity_reference_field_count": 12
+  },
+  "runtime_binding": {
+    "interpreter": "D:\\anaconda\\envs\\pytorch_gpu\\python.exe",
+    "required_versions": {"torch": "2.5.1+cu121", "gymnasium": "1.4.0", "minigrid": "3.1.0"},
+    "device": "cuda"
+  },
+  "environment_id": "ThreeStageOpenDoors_num_doors4_max_steps720_minigrid3.1.0_gymnasium1.4.0",
+  "legacy_runner_module": "tools.babyai_observation_grounded_rollback_confirmation_2026_11_02",
+  "horizon_steps": 720,
+  "eligibility_step_range": [0, 718],
+  "toggle_action": 5,
+  "done_action": 6,
+  "start_previous_action": 7,
+  "paired_opportunities": 1000,
+  "arms_per_opportunity": 5,
+  "episodes": 5000,
+  "receipt_shapes": {
+    "image": [7, 7, 3],
+    "navigation_hidden": [1, 128],
+    "task_hidden": [1, 64],
+    "logits": [7]
+  },
+  "outcome_rule": {
+    "success_definition": "terminated and last_step_reward > 0",
+    "truncation_legal_action_index": 719,
+    "both_flags_legal_action_index": 719,
+    "time_limit_semantics_verified": true,
+    "time_limit_source_basis": "minigrid 3.1.0 minigrid_env.py step(): step_count is incremented, then truncated=True when step_count >= max_steps. envs/babyai/core/roomgrid_level.py step(): terminated and reward are set in the same call on mission success. make_three_stage_env builds the class directly with max_steps=720 and adds no TimeLimit wrapper."
+  },
+  "gates": {
+    "reference_health_min_successes": 750,
+    "fault_damage_min_delta_joint": 0.10,
+    "fault_damage_min_delta_joint_fraction": [1, 10]
+  },
+  "categories": {
+    "evaluation_order": ["JOINT_WORSE", "POSITIVE_INCREMENT", "NO_MEANINGFUL_INCREMENT", "UNCERTAIN"],
+    "positive_margin": 0.10,
+    "positive_margin_fraction": [1, 10],
+    "positive_margin_rule": "Delta >= 0.10 is evaluated in integers as (a - b) * 10 >= n. The fault-damage gate is evaluated the same way as (S11 - S00) * 10 >= n.",
+    "no_meaningful_margin": 0.05
+  },
+  "statistics": {
+    "tail_alpha_per_bound": 0.00625,
+    "bounds_in_family": 8,
+    "familywise_alpha": 0.05
+  },
+  "prefix_comparison": {
+    "float_tolerance": null,
+    "allowed_fallback_tolerance": 1e-05,
+    "rule": "null means every field of the five arms' prefixes through the event step must be exactly equal, floats included. The frozen fallback (compare float fields with absolute tolerance 1e-5, discrete fields exactly) may be switched on only before the formal run, only if the dev run shows every discrete field exactly equal, and must be recorded in the run log. Bool, int and float never count as equal to one another."
+  },
+  "dev_regression": {
+    "scan_seed_start": 550000,
+    "scan_seed_stop_inclusive": 550482,
+    "scan_rows": 483,
+    "opportunities": 48,
+    "legacy_scan_file": "results/babyai_vspr_broute/OBSERVATION_GROUNDED_ROLLBACK_TASK_SUCCESS_2026_11_02_V2/BLIND_OPPORTUNITY_SCAN.json",
+    "legacy_episodes_file": "results/babyai_vspr_broute/OBSERVATION_GROUNDED_ROLLBACK_TASK_SUCCESS_2026_11_02_V2/EPISODES.jsonl",
+    "legacy_arms": ["00", "11", "R"],
+    "legacy_arm_episodes": 144,
+    "new_arms": ["10", "01"],
+    "new_arm_smoke_opportunities": 4,
+    "new_arm_smoke_episodes": 8,
+    "hidden_max_abs_difference": 0.0001,
+    "projected_formal_seconds_cap": 21600,
+    "projection_scale_numerator": 1000,
+    "projection_scale_denominator": 48,
+    "projection_new_arm_multiplier": 12
+  },
+  "formal_seed_pool": {"start": 551000, "stop_inclusive": 566999, "count": 16000, "order": "ascending"},
+  "formal_seed_pool_fallback_rule": {
+    "block_start_multiple_of": 1000,
+    "min_start": 551000,
+    "end_below": 600000,
+    "count": 16000
+  },
+  "formal_seed_pool_resolution": "Read docs/babyai_v2_state_component_ablation_2026-11-07/SEED_LEDGER_V3_2026-11-11.json (written by the reviewing session). seed_pool_verdict CLEAN uses formal_seed_pool. USE_FALLBACK uses its fallback_block, which must satisfy formal_seed_pool_fallback_rule. Anything else blocks the formal run. The block is fixed before any formal scan.",
+  "formal_prerequisites": {
+    "admission_review_glob": "ADMISSION_REVIEW_V3_2026-11-11*_ZH.md",
+    "admission_review_line": "ADMISSION_VERDICT: PASS",
+    "seed_ledger_file": "docs/babyai_v2_state_component_ablation_2026-11-07/SEED_LEDGER_V3_2026-11-11.json",
+    "independent_review_stem": "INDEPENDENT_REVIEW_V3",
+    "independent_review_line": "REVIEW_VERDICT: PASS",
+    "go_formal_file": "docs/babyai_v2_state_component_ablation_2026-11-07/GO_FORMAL_V3_2026-11-11.md",
+    "go_formal_line": "GO_FORMAL",
+    "go_formal_rule": "written by the supervising session only; the runner refuses the formal run without it"
+  },
+  "dev_prerequisites": {
+    "admission_review_glob": "ADMISSION_REVIEW_V3_2026-11-11*_ZH.md",
+    "admission_review_line": "ADMISSION_VERDICT: PASS"
+  },
+  "verdict_line_rule": "For ADMISSION_VERDICT, REVIEW_VERDICT and GO_FORMAL alike: read the report of the latest round only (the unnumbered file is round 1; _ROUND2 overrides it, and so on; any other file name under the same stem, or two files for one round, blocks). In that file exactly one line may start with the verdict keyword, and that line must equal the passing line character for character. Substring matching is never used. A quoted or indented copy of the passing line counts as a second verdict line and blocks.",
+  "budget": {
+    "total_wall_clock_cap_seconds": 32400,
+    "total_scope": "the sum of every dev regression attempt and the formal run including any resume, read from each run directory's BUDGET_LEDGER.jsonl. Controller loading inside a process counts. The sub-caps below are unchanged; whichever cap is reached first stops the run.",
+    "total_stop_status": "STOP_BUDGET",
+    "dev": {
+      "wall_clock_cap_seconds": 3600,
+      "output_cap_bytes": 314572800,
+      "scope": "sum over all dev attempts. The frozen file does not say whether the dev caps are per attempt or in total; the runner applies them to the total, which satisfies both readings."
+    },
+    "formal": {
+      "wall_clock_cap_seconds": 28800,
+      "output_cap_bytes": 8589934592,
+      "scope": "cumulative over the first process and every resume"
+    },
+    "checkpoint_every_transitions": 25,
+    "wall_clock_check": "every environment transition",
+    "output_size_check": "re-measured after every scanned seed and every written opportunity file, never on every step. The 25-transition checkpoints reuse the last measurement, because nothing else writes output between those points.",
+    "stop_status": "STOP_BUDGET"
+  },
+  "formal_execution": {
+    "processes": 1,
+    "scan": "sequential, ascending, stops after the 1000th eligible seed; every scanned seed is recorded",
+    "storage": "one file per opportunity under opportunities/, five receipts, written to a temporary name and renamed",
+    "shortage_status": "BLOCKED_INSUFFICIENT_FRESH_OPPORTUNITIES"
+  },
+  "repair_policy": {
+    "max_repairs": 1,
+    "after_formal_files_status": "STOP_PROTOCOL_REPAIR_PENDING_REAUTHORIZATION",
+    "after_formal_files_rule": "If a repair is needed after the formal run has written any opportunity file, that directory is kept untouched as aborted data and the route stops with this status. No rerun happens inside this authorization; the supervising session asks the user for a new run authorization.",
+    "rerun_inside_this_authorization": false,
+    "rerun_seed_pool_if_reauthorized": {"start": 567000, "stop_inclusive": 582999, "count": 16000, "order": "ascending"},
+    "rerun_seed_pool_use": "RECORD_ONLY. The runner never reads this block as a seed source. Using it needs a new authorization, 551000-566999 marked used in full, and a complete interval search of 567000-582999 by the reviewing session."
+  },
+  "max_duration_hours": 9,
+  "not_authorized": [
+    "training or any new checkpoint",
+    "a second task, a second controller, extra arms, extra seeds, a changed horizon",
+    "editing paper/, old results, old candidates, old preregistrations, old locks, or CP9R files",
+    "paper drafting or any submission material",
+    "SHA-256 manifests"
+  ],
+  "paper_drafting_authorized": false
+}

@@ -1,0 +1,205 @@
+{
+  "schema": "babyai_v2_state_component_ablation_recalculation_v3",
+  "run_id": "V3_FRESH_FACTORIAL_2026_11_11",
+  "produced_by": "docs/babyai_v2_state_component_ablation_2026-11-07/logs/recalc_formal.py using tools/babyai_v2_state_component_ablation_2026_11_07/recalc.py",
+  "pure_data": true,
+  "implementer_recalculation_not_independent": "The reviewing session's R4 recalculation is separate and does not import this code.",
+  "prefix_float_tolerance": null,
+  "summary": {
+    "technical_status": "COMPLETE",
+    "pairs_recalculated": 1000,
+    "status": "VALID_RUN",
+    "n": 1000,
+    "success_counts": {
+      "00": 27,
+      "10": 984,
+      "01": 23,
+      "11": 956,
+      "R": 956
+    },
+    "contrasts": {
+      "H": {
+        "meaning": "Delta_H = mean(Y11 - Y10)",
+        "a": 1,
+        "b": 29,
+        "common_success": 955,
+        "common_failure": 15,
+        "n": 1000,
+        "estimate": -0.028,
+        "interval": {
+          "lower": -0.0450321409346304,
+          "upper": -0.010237881019913261
+        },
+        "category": "JOINT_WORSE",
+        "detectable": false,
+        "mcnemar_exact_two_sided_p": 5.774199962615967e-08
+      },
+      "L": {
+        "meaning": "Delta_L = mean(Y11 - Y01)",
+        "a": 933,
+        "b": 0,
+        "common_success": 23,
+        "common_failure": 44,
+        "n": 1000,
+        "estimate": 0.933,
+        "interval": {
+          "lower": 0.9056670139262849,
+          "upper": 0.9512572500804128
+        },
+        "category": "POSITIVE_INCREMENT",
+        "detectable": true,
+        "mcnemar_exact_two_sided_p": 2.7545080198132776e-281
+      }
+    },
+    "gates": {
+      "technical": {
+        "pass": true,
+        "pairs": 1000,
+        "expected_pairs": 1000,
+        "joint_reference_mismatches": 0
+      },
+      "reference_health": {
+        "pass": true,
+        "successes": 956,
+        "minimum": 750
+      },
+      "fault_damage": {
+        "pass": true,
+        "delta_joint": 0.929,
+        "minimum": 0.1
+      }
+    },
+    "categories": {
+      "H": "JOINT_WORSE",
+      "L": "POSITIVE_INCREMENT"
+    },
+    "branch": "JOINT_OVER_REPAIR",
+    "descriptive": {
+      "delta_joint": 0.929,
+      "interaction": -0.024,
+      "delta_ref": 0.0,
+      "mcnemar_exact_two_sided_p": {
+        "H": 5.774199962615967e-08,
+        "L": 2.7545080198132776e-281
+      },
+      "steps_to_success_arm10_minus_arm11_when_both_succeed": {
+        "n": 955,
+        "median": 0.0,
+        "q1": 0.0,
+        "q3": 0.0,
+        "mean": -0.16649214659685863,
+        "sign_counts": {
+          "negative": 139,
+          "zero": 788,
+          "positive": 28
+        }
+      },
+      "first_post_event_proposal_diff_10_vs_11": {
+        "count": 166,
+        "n": 1000,
+        "share": 0.166
+      },
+      "t_star_l2_norm": {
+        "n": 1000,
+        "mean": 5.955382091773392,
+        "median": 5.915906222659057,
+        "minimum": 5.257093493093059,
+        "maximum": 6.756508502090865,
+        "all_zero_count": 0
+      }
+    },
+    "paper_drafting_authorized": false,
+    "paper_qualification": "NOT_READY",
+    "run_id": "V3_FRESH_FACTORIAL_2026_11_11",
+    "seed_block": [
+      551000,
+      566999
+    ]
+  },
+  "raw_tallies": {
+    "opportunity_files": 1000,
+    "receipts": 5000,
+    "receipts_by_arm": {
+      "00": 1000,
+      "10": 1000,
+      "01": 1000,
+      "11": 1000,
+      "R": 1000
+    },
+    "end_states_by_arm": {
+      "00": {
+        "truncated_only_at_719_reward_not_positive": 973,
+        "terminated_only_before_719_reward_positive": 27
+      },
+      "10": {
+        "terminated_only_before_719_reward_positive": 984,
+        "truncated_only_at_719_reward_not_positive": 16
+      },
+      "01": {
+        "truncated_only_at_719_reward_not_positive": 977,
+        "terminated_only_before_719_reward_positive": 23
+      },
+      "11": {
+        "terminated_only_before_719_reward_positive": 956,
+        "truncated_only_at_719_reward_not_positive": 44
+      },
+      "R": {
+        "terminated_only_before_719_reward_positive": 956,
+        "truncated_only_at_719_reward_not_positive": 44
+      }
+    },
+    "terminated_with_reward_not_positive": {
+      "total": 0,
+      "by_arm": {
+        "00": 0,
+        "10": 0,
+        "01": 0,
+        "11": 0,
+        "R": 0
+      },
+      "episode_ids": []
+    },
+    "both_end_flags_true": {
+      "total": 0,
+      "by_arm": {
+        "00": 0,
+        "10": 0,
+        "01": 0,
+        "11": 0,
+        "R": 0
+      },
+      "episode_ids": []
+    },
+    "truncated_only": {
+      "total": 2054,
+      "by_arm": {
+        "00": 973,
+        "10": 16,
+        "01": 977,
+        "11": 44,
+        "R": 44
+      }
+    },
+    "opportunity_step": {
+      "min": 3,
+      "max": 47
+    },
+    "seed": {
+      "min": 551010,
+      "max": 560451
+    }
+  },
+  "scan": {
+    "scanned_seeds": 9452,
+    "first_seed": 551000,
+    "last_seed": 560451,
+    "opportunities_found": 1000,
+    "seeds_without_opportunity": 8452,
+    "no_opportunity_reasons": {
+      "episode_terminated_without_eligible_step": 8253,
+      "episode_truncated_without_eligible_step": 199
+    }
+  },
+  "paper_drafting_authorized": false,
+  "paper_qualification": "NOT_READY"
+}

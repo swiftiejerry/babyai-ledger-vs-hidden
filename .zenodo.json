@@ -1,0 +1,22 @@
+{
+  "title": "Disentangling Explicit Progress Ledgers from Recurrent Hidden-State Restoration under Controlled Faults: A Counterfactual Diagnostic in Sequential Decision Agents",
+  "description": "Code, derived evaluation datasets, verification receipts, and figure sources for the seven-arm controlled state-component replication on BabyAI ThreeStageOpenDoors.",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Zuo, Dian-Dian",
+      "affiliation": "Faculty of Engineering, Shenzhen MSU-BIT University",
+      "orcid": "0009-0008-7240-5791"
+    }
+  ],
+  "keywords": [
+    "sequential decision agents",
+    "task-progress ledger",
+    "recurrent hidden state",
+    "counterfactual intervention",
+    "BabyAI",
+    "state recovery"
+  ]
+}

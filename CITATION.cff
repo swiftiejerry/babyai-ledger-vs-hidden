@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, derived datasets, or verification receipts, please cite this repository."
+title: "Disentangling Explicit Progress Ledgers from Recurrent Hidden-State Restoration under Controlled Faults: A Counterfactual Diagnostic in Sequential Decision Agents"
+version: "1.0.0"
+date-released: "2026-12-02"
+license: "MIT"
+repository-code: "https://github.com/swiftiejerry/babyai-ledger-vs-hidden"
+authors:
+  - family-names: "Zuo"
+    given-names: "Dian-Dian"
+    email: "1120230636@smbu.edu.cn"
+    affiliation: "Faculty of Engineering, Shenzhen MSU-BIT University"
+    orcid: "https://orcid.org/0009-0008-7240-5791"
+keywords:
+  - "sequential decision agents"
+  - "task-progress ledger"
+  - "recurrent hidden state"
+  - "counterfactual intervention"
+  - "BabyAI"
+  - "state recovery"

@@ -1,0 +1,20 @@
+% Requires \usepackage{booktabs,graphicx}
+\begin{table*}[t]
+\centering
+\caption{Online Resource Table S1: seven-arm marginal success counts and gate details for the three valid controllers.}
+\label{tab:seven-arms}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}l r r r r r r r r r l r l@{}}
+\toprule
+Controller & Arm 00 & Arm 01 & Arm 10 & Arm 11 & Arm R & Arm N & Arm Nz & $\Delta_{\mathrm{joint}}$ & 11=R mismatches & Ref health (successes / 750) & Damage ($\Delta_{\mathrm{joint}}$) & All gates \\
+\midrule
+C1 & 38 & 71 & 953 & 940 & 940 & 970 & 977 & 0.902 & 0 & 940 / 750 & 0.902 & PASS \\
+C3 & 165 & 117 & 931 & 883 & 883 & 921 & 927 & 0.718 & 0 & 883 / 750 & 0.718 & PASS \\
+C4 & 4 & 3 & 836 & 833 & 833 & 839 & 878 & 0.829 & 0 & 833 / 750 & 0.829 & PASS \\
+\bottomrule
+\end{tabular}
+}
+\parbox{\textwidth}{\scriptsize \textit{Notes.} Each arm denominator is 1,000 episodes. The 11=R check is per paired opportunity (0 mismatches in all three controllers). Reference health requires at least 750/1,000 reference successes; the damage gate requires $\Delta_{\mathrm{joint}} \ge 0.10$. C2 and C0 have no completed seven-arm roster; their cells are NA in Table 1 and are not zero.}
+\end{table*}

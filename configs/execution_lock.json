@@ -1,0 +1,195 @@
+{
+  "schema": "babyai_v4_state_component_replication_execution_lock_v4",
+  "written_at": "2026-11-12",
+  "written_by": "V4 implementation session",
+  "purpose": "Machine-readable execution contract for V4. Values are checked against the frozen decisions before any model or environment is created.",
+  "frozen_contract": "configs/decision_rules.json",
+  "candidate_file": "configs/protocol_spec.json",
+  "candidate_id": "babyai-v4-state-component-replication-r3-2026-11-12",
+  "frozen_supplement": "configs/decision_supplement.json",
+  "results_root": "results/babyai_v4_state_component_replication_2026_11_12",
+  "legacy_runner_module": "babyai_ledger.ablation.rollback_confirmation",
+  "loader": "babyai_ledger.memory.model.load_checkpoint",
+  "runtime_binding": {
+    "interpreter": "python",
+    "required_versions": {"torch": "2.5.1+cu121", "gymnasium": "1.4.0", "minigrid": "3.1.0"},
+    "device": "cuda"
+  },
+  "config_id": "V4_FROZEN_2026_11_12",
+  "default_controller_id": "C0",
+  "arm_order": ["00", "10", "01", "11", "R", "N", "Nz"],
+  "executed_action_at_event": 5,
+  "legacy_equivalence": {
+    "00": "invalid_write_monitor_log_only",
+    "11": "invalid_write_auto_selective",
+    "R": "invalid_action_correct_tracker"
+  },
+  "toggle_action": 5,
+  "done_action": 6,
+  "start_previous_action": 7,
+  "horizon_steps": 720,
+  "eligibility_step_range": [0, 718],
+  "environment_id": "ThreeStageOpenDoors_num_doors4_max_steps720_minigrid3.1.0_gymnasium1.4.0",
+  "state_after_restoration": {
+    "00": {"ledger": [2, 2], "navigation_hidden": "N_star", "task_hidden": "zero", "restores": []},
+    "10": {"ledger": [1, 1], "navigation_hidden": "N_star", "task_hidden": "zero", "restores": ["ledger"]},
+    "01": {"ledger": [2, 2], "navigation_hidden": "N_star", "task_hidden": "T_star", "restores": ["hidden"]},
+    "11": {"ledger": [1, 1], "navigation_hidden": "N_star", "task_hidden": "T_star", "restores": ["ledger", "hidden"]},
+    "R": {"ledger": [1, 1], "navigation_hidden": "N_star", "task_hidden": "T_star", "restores": []},
+    "N": {"ledger": [1, 1], "navigation_hidden": "N_star", "task_hidden": "T_star", "restores": []},
+    "Nz": {"ledger": [1, 1], "navigation_hidden": "N_star", "task_hidden": "zero", "restores": ["hidden"]}
+  },
+  "arm_masks": {
+    "00": {"inject_fault": true, "forced_action": true, "restore_ledger": false, "restore_task_hidden": false, "zero_task_hidden_after_write": true, "zero_task_hidden_after_step": true},
+    "10": {"inject_fault": true, "forced_action": true, "restore_ledger": true, "restore_task_hidden": false, "zero_task_hidden_after_write": true, "zero_task_hidden_after_step": true},
+    "01": {"inject_fault": true, "forced_action": true, "restore_ledger": false, "restore_task_hidden": true, "zero_task_hidden_after_write": true, "zero_task_hidden_after_step": false},
+    "11": {"inject_fault": true, "forced_action": true, "restore_ledger": true, "restore_task_hidden": true, "zero_task_hidden_after_write": true, "zero_task_hidden_after_step": false},
+    "R": {"inject_fault": false, "forced_action": true, "restore_ledger": false, "restore_task_hidden": false, "zero_task_hidden_after_write": false, "zero_task_hidden_after_step": false},
+    "N": {"inject_fault": false, "forced_action": false, "restore_ledger": false, "restore_task_hidden": false, "zero_task_hidden_after_write": false, "zero_task_hidden_after_step": false},
+    "Nz": {"inject_fault": false, "forced_action": false, "restore_ledger": false, "restore_task_hidden": true, "zero_task_hidden_after_write": false, "zero_task_hidden_after_step": true}
+  },
+  "receipt_shapes": {"image": [7, 7, 3], "navigation_hidden": [1, 128], "task_hidden": [1, 64], "logits": [7]},
+  "paired_opportunities": 1000,
+  "arms_per_opportunity": 7,
+  "episodes": 7000,
+  "tail_alpha_per_bound": 0.0019230769230769232,
+  "statistics": {
+    "bounds_in_family": 26,
+    "familywise_alpha": 0.05,
+    "tail_rule": "0.05 / 26",
+    "anchors_n1000": {"CPupper_0": 0.006234314325450154, "CPlower_29": 0.015951072880465225, "CPupper_29": 0.04782795477035946}
+  },
+  "health_gate": {
+    "reference_health_min_successes": 750,
+    "reference_health_fraction": [3, 4],
+    "fault_damage_min_delta": 0.10,
+    "fault_damage_fraction": [1, 10]
+  },
+  "categories_H_L": ["JOINT_WORSE", "POSITIVE_INCREMENT", "NO_MEANINGFUL_INCREMENT", "UNCERTAIN"],
+  "categories_S": ["RESET_HELPS_WITHOUT_FAULT", "RESET_HURTS_WITHOUT_FAULT", "NO_EFFECT_WITHOUT_FAULT", "UNCERTAIN"],
+  "categories": {"positive_margin": 0.10, "positive_margin_fraction": [1, 10], "no_meaningful_margin": 0.05, "no_effect_margin": 0.02},
+  "prefix_comparison": {"float_tolerance": null, "allowed_fallback_tolerance": 1e-05},
+  "controllers": {
+    "C0": {
+      "train_seed": 260716,
+      "path": "results/semantic_subgoal_memory_v5/checkpoints/semantic_bound/controller.pt",
+      "file_size_bytes": 1476450,
+      "controller_id": "v5_semantic_bound_train_seed_260716",
+      "identity_reference_file": "results/babyai_vspr_broute/OBSERVATION_GROUNDED_ROLLBACK_TASK_SUCCESS_2026_11_02_V2/SUMMARY.json",
+      "identity_reference_key": "checkpoint_metadata",
+      "identity_reference_fields": ["schema", "policy", "config", "source_hashes", "protocol_sha256", "initial_state_sha256", "parameter_count", "expert_demonstration_sha256", "expert_trajectory_count", "recovery_trajectory_hashes", "recovery_trajectory_count", "training_seconds"],
+      "formal_arms": ["N", "Nz"],
+      "formal_opportunities": 1000,
+      "run_directory": "C0_FORMAL_N_NZ_2026_11_12"
+    },
+    "C1": {
+      "train_seed": 270001,
+      "path": "results/babyai_v4_state_component_replication_2026_11_12/controllers/seed_270001/controller.pt",
+      "controller_id": "v5_semantic_bound_train_seed_270001",
+      "identity_reference_file": "results/babyai_v4_state_component_replication_2026_11_12/controllers/seed_270001/summary.json",
+      "identity_reference_key": "checkpoint_metadata",
+      "identity_reference_fields": ["schema", "policy", "config", "source_hashes", "protocol_sha256", "initial_state_sha256", "parameter_count", "expert_demonstration_sha256", "expert_trajectory_count", "recovery_trajectory_hashes", "recovery_trajectory_count", "training_seconds"],
+      "formal_arms": ["00", "10", "01", "11", "R", "N", "Nz"],
+      "formal_opportunities": 1000,
+      "run_directory": "C1_FORMAL_2026_11_12"
+    },
+    "C2": {
+      "train_seed": 270011,
+      "path": "results/babyai_v4_state_component_replication_2026_11_12/controllers/seed_270011/controller.pt",
+      "controller_id": "v5_semantic_bound_train_seed_270011",
+      "identity_reference_file": "results/babyai_v4_state_component_replication_2026_11_12/controllers/seed_270011/summary.json",
+      "identity_reference_key": "checkpoint_metadata",
+      "identity_reference_fields": ["schema", "policy", "config", "source_hashes", "protocol_sha256", "initial_state_sha256", "parameter_count", "expert_demonstration_sha256", "expert_trajectory_count", "recovery_trajectory_hashes", "recovery_trajectory_count", "training_seconds"],
+      "formal_arms": ["00", "10", "01", "11", "R", "N", "Nz"],
+      "formal_opportunities": 1000,
+      "run_directory": "C2_FORMAL_2026_11_12"
+    },
+    "C3": {
+      "train_seed": 270021,
+      "path": "results/babyai_v4_state_component_replication_2026_11_12/controllers/seed_270021/controller.pt",
+      "controller_id": "v5_semantic_bound_train_seed_270021",
+      "identity_reference_file": "results/babyai_v4_state_component_replication_2026_11_12/controllers/seed_270021/summary.json",
+      "identity_reference_key": "checkpoint_metadata",
+      "identity_reference_fields": ["schema", "policy", "config", "source_hashes", "protocol_sha256", "initial_state_sha256", "parameter_count", "expert_demonstration_sha256", "expert_trajectory_count", "recovery_trajectory_hashes", "recovery_trajectory_count", "training_seconds"],
+      "formal_arms": ["00", "10", "01", "11", "R", "N", "Nz"],
+      "formal_opportunities": 1000,
+      "run_directory": "C3_FORMAL_2026_11_12"
+    },
+    "C4": {
+      "train_seed": 270031,
+      "path": "results/babyai_v4_state_component_replication_2026_11_12/controllers/seed_270031/controller.pt",
+      "controller_id": "v5_semantic_bound_train_seed_270031",
+      "identity_reference_file": "results/babyai_v4_state_component_replication_2026_11_12/controllers/seed_270031/summary.json",
+      "identity_reference_key": "checkpoint_metadata",
+      "identity_reference_fields": ["schema", "policy", "config", "source_hashes", "protocol_sha256", "initial_state_sha256", "parameter_count", "expert_demonstration_sha256", "expert_trajectory_count", "recovery_trajectory_hashes", "recovery_trajectory_count", "training_seconds"],
+      "formal_arms": ["00", "10", "01", "11", "R", "N", "Nz"],
+      "formal_opportunities": 1000,
+      "run_directory": "C4_FORMAL_2026_11_12"
+    }
+  },
+  "seed_blocks": {
+    "C0": [620000, 639999],
+    "C1": [640000, 659999],
+    "C2": [660000, 679999],
+    "C3": [680000, 699999],
+    "C4": [720000, 739999]
+  },
+  "dev_regression": {
+    "scan_seed_start": 550000,
+    "scan_seed_stop_inclusive": 550482,
+    "scan_rows": 483,
+    "opportunities": 48,
+    "legacy_arms": ["00", "11", "R"],
+    "legacy_arm_episodes": 144,
+    "new_arms": ["10", "01"],
+    "fault_arm_smoke_opportunities": 4,
+    "fault_arm_smoke_episodes": 8,
+    "new_arm_smoke_opportunities": 4,
+    "new_arm_smoke_episodes": 8,
+    "n_arms": ["N", "Nz"],
+    "n_arm_smoke_opportunities": 4,
+    "n_arm_smoke_episodes": 8,
+    "legacy_scan_file": "results/babyai_vspr_broute/OBSERVATION_GROUNDED_ROLLBACK_TASK_SUCCESS_2026_11_02_V2/BLIND_OPPORTUNITY_SCAN.json",
+    "v3_scan_file": "results/babyai_v2_state_component_ablation_2026_11_07/V3_DEV_REGRESSION_2026_11_11/BLIND_OPPORTUNITY_SCAN.json",
+    "legacy_episodes_file": "results/babyai_vspr_broute/OBSERVATION_GROUNDED_ROLLBACK_TASK_SUCCESS_2026_11_02_V2/EPISODES.jsonl",
+    "v3_receipts_directory": "results/babyai_v2_state_component_ablation_2026_11_07/V3_DEV_REGRESSION_2026_11_11/opportunities",
+    "hidden_max_abs_difference": 0.0001
+  },
+  "modes": {
+    "dev": {"admission_review_glob": "ADMISSION_REVIEW_V4_2026-11-12*_ZH.md", "run_id": "V4_DEV_REGRESSION_2026_11_12"},
+    "smoke": {"admission_review_glob": "ADMISSION_REVIEW_V4_2026-11-12*_ZH.md", "run_id_template": "V4_SMOKE_{controller_id}_2026_11_12"},
+    "formal": {"admission_review_glob": "ADMISSION_REVIEW_V4_2026-11-12*_ZH.md", "run_id_template": "V4_FORMAL_{controller_id}_2026_11_12"}
+  },
+  "formal_prerequisites": {
+    "independent_review_stem": "INDEPENDENT_REVIEW_V4",
+    "independent_review_line": "REVIEW_VERDICT: PASS",
+    "go_formal_file": "configs/GO_FORMAL.md",
+    "go_formal_line": "GO_FORMAL",
+    "seed_ledger_file": "configs/seed_ledger.json",
+    "seed_ledger_addendum_file": "configs/seed_ledger_addendum.json"
+  },
+  "formal_execution": {"shortage_status": "BLOCKED_INSUFFICIENT_FRESH_OPPORTUNITIES"},
+  "budget": {
+    "dev_wall_clock_cap_seconds": 5400,
+    "smoke_wall_clock_cap_seconds": 5400,
+    "output_cap_bytes_per_run": 32212254720,
+    "checkpoint_every_transitions": 25,
+    "training_wall_clock_cap_seconds": 3600,
+    "development_wall_clock_cap_seconds": 5400,
+    "formal_wall_clock_cap_seconds_per_controller": {"C0": 10800, "C1": 18000, "C2": 18000, "C3": 18000, "C4": 18000},
+    "total_wall_clock_cap_seconds": 108000,
+    "output_cap_bytes_total": 32212254720,
+    "parallel_formal_processes_max": 2
+  },
+  "s_claim_scope": "S = mean(YNz - YN) is reported as a separate contextual effect: the effect of zeroing the task-hidden state on the no-fault path where the controller's own non-Toggle proposal is executed. Categories for S are unchanged. Because N/Nz and the fault arms differ in the executed action and therefore in every later observation, H and S are not on a matched path; comparing them does not identify a fault-by-reset interaction and does not identify a stale-intent mechanism (reviewer F3).",
+  "replication_rules": {
+    "valid_controller": "A new controller is valid for a contrast when it trained once, passed its smoke, has complete accepted formal receipts for all 1000 opportunities, 11 equals R on every opportunity, and it passes the health gate. BLOCKED, UNHEALTHY or technically stopped controllers are not valid and are reported by status.",
+    "insufficient": "If fewer than 3 of the 4 new controllers are valid, the replication question is INSUFFICIENT_VALID_CONTROLLERS: neither replicated nor not replicated, and no claim that the V3 result is controller-specific may be made (reviewer F4).",
+    "H": "With at least 3 valid new controllers: REPLICATED if at least 3 are JOINT_WORSE on H; NOT_REPLICATED if at least 2 valid controllers are NO_MEANINGFUL_INCREMENT or POSITIVE_INCREMENT on H; otherwise INCONCLUSIVE. Only NOT_REPLICATED supports the statement that the V3 H result does not hold across training seeds.",
+    "L": "Same rule with POSITIVE_INCREMENT as the replicating category and JOINT_WORSE or NO_MEANINGFUL_INCREMENT as the contradicting categories.",
+    "S": "S is reported controller by controller (C0-C4) with counts of each category; no cross-controller claim beyond the counts.",
+    "C0": "C0 (the V3 controller) is reported alongside for H and L from V3 and is never counted toward replication."
+  },
+  "repair_policy": {"max_repairs": 1, "after_formal_files_status": "STOP_PROTOCOL_REPAIR_PENDING_REAUTHORIZATION"},
+  "paper_drafting_authorized": false
+}

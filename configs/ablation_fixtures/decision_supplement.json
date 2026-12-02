@@ -1,0 +1,31 @@
+{
+  "schema": "supervisor_frozen_supplement_v3",
+  "written_at": "2026-11-11",
+  "written_by": "supervising session",
+  "applies_to": "docs/babyai_v2_state_component_ablation_2026-11-07/SUPERVISOR_FROZEN_DECISIONS_V3_2026-11-11.json",
+  "basis": "docs/babyai_v2_state_component_ablation_2026-11-07/SUPERVISOR_ADMISSION_RULING_V3_2026-11-11_ZH.md (rulings on admission review B1, B2, B3)",
+  "outcome_blind_statement": "Written before any 10 or 01 outcome existed: no model had been loaded, no environment created, and the results directory did not exist. This supplement only tightens. It changes no sample size, threshold, interval, gate, category, branch, arm definition or dev regression content.",
+  "precedence": "Where this supplement and the frozen file differ, this supplement wins. Everything not mentioned here stays exactly as in the frozen file.",
+  "candidate": {
+    "candidate_id": "babyai-v2-state-component-ablation-v3-r2-2026-11-11",
+    "candidate_file": "CANDIDATE_V3_R2_2026-11-11.json",
+    "replaces": "CANDIDATE_V3_2026-11-11.json, which stays on disk unchanged",
+    "reason": "B1: the R1 independent-carrier condition is stated as not met. B2: the three nearest neighbors recorded by R1 (L9, L10, L12) are compared from their full text."
+  },
+  "duration": {
+    "total_wall_clock_cap_seconds": 32400,
+    "covers": "the sum of every dev regression attempt and the formal run including any resume",
+    "sub_caps_unchanged": "dev 3600 s summed over attempts; formal 28800 s cumulative; whichever cap is reached first stops the run",
+    "status_at_cap": "STOP_BUDGET, with no component category"
+  },
+  "repair_after_formal_files": {
+    "status": "STOP_PROTOCOL_REPAIR_PENDING_REAUTHORIZATION",
+    "rule": "If a repair is needed after the formal run has written any opportunity file, keep that directory untouched as aborted data and stop. No rerun inside this authorization. The supervising session asks the user for a new run authorization.",
+    "rerun_seed_pool_if_reauthorized": {"start": 567000, "stop_inclusive": 582999, "count": 16000, "order": "ascending"},
+    "rerun_conditions": "551000-566999 is then marked used in full, whatever the aborted run scanned. Before any rerun, the reviewing session performs a complete interval search of 567000-582999; any recorded use blocks the rerun pending a new ruling."
+  },
+  "admission_gate": {
+    "file_pattern": "ADMISSION_REVIEW_V3_2026-11-11*_ZH.md",
+    "rule": "Read the latest round (ROUND2 over the unnumbered first round, and so on). The file must contain exactly one line that starts with 'ADMISSION_VERDICT:' and that line must be 'ADMISSION_VERDICT: PASS'. Substring matching is not allowed. The same line rule applies to REVIEW_VERDICT and GO_FORMAL."
+  }
+}

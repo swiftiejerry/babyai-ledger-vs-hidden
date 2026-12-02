@@ -1,0 +1,180 @@
+{
+  "schema": "supervisor_frozen_decisions_v4",
+  "frozen_at": "2026-11-12",
+  "frozen_by": "supervising session",
+  "outcome_blind_statement": "Written before any V4 outcome exists: no new controller has been trained, no N or Nz arm has been run, and results/babyai_v4_state_component_replication_2026_11_12/ does not exist. The supervisor has read the V3 formal results (one controller, five arms); V4 tests whether they replicate on four new controllers and adds a no-fault control. Thresholds below are fixed now and are not changed after any V4 outcome is seen.",
+  "user_instruction_basis": "User 2026-11-12: do all of it (paper-qualification review, multi-controller replication, the no-fault control, and a systematic literature search), with sub-agents in goal mode.",
+  "route": {
+    "slug_docs": "docs/babyai_v4_state_component_replication_2026-11-12",
+    "slug_tools": "tools/babyai_v4_state_component_replication_2026_11_12",
+    "slug_results": "results/babyai_v4_state_component_replication_2026_11_12",
+    "config_id": "V4_FROZEN_2026_11_12",
+    "v3_reference": "docs/babyai_v2_state_component_ablation_2026-11-07/FINAL_VERDICT_V3_2026-11-11_ZH.md"
+  },
+  "questions": {
+    "Q1_replication": "Do the V3 categories (H = 11 vs 10: JOINT_WORSE; L = 11 vs 01: POSITIVE_INCREMENT) hold on four controllers trained with the same recipe and different training seeds?",
+    "Q2_fault_specificity": "Is clearing the task-hidden state helpful only after the unexpected forced Toggle, or also without any fault? Measured by S = Y(Nz) - Y(N) against the post-fault effect -H = Y(10) - Y(11).",
+    "why_not_Rz": "A control with the correct ledger and a zeroed task-hidden state after the forced Toggle is input-identical to arm 10 (verified on all 1000 V3 receipts: the next forward pass of 10 and R differs only in task_hidden_before, and 10's is all zero). It would replicate 10 exactly and is not run."
+  },
+  "controllers": {
+    "C0": {
+      "train_seed": 260716,
+      "path": "results/semantic_subgoal_memory_v5/checkpoints/semantic_bound/controller.pt",
+      "file_size_bytes": 1476450,
+      "identity_reference": "results/babyai_vspr_broute/OBSERVATION_GROUNDED_ROLLBACK_TASK_SUCCESS_2026_11_02_V2/SUMMARY.json -> checkpoint_metadata (12 fields)",
+      "status": "existing V3 controller, read-only"
+    },
+    "C1": {
+      "train_seed": 260717
+    },
+    "C2": {
+      "train_seed": 260718
+    },
+    "C3": {
+      "train_seed": 260719
+    },
+    "C4": {
+      "train_seed": 260720
+    },
+    "new_controller_recipe": "Identical to experiments/semantic_subgoal_memory_v5/pipeline.py train('semantic_bound') lines 185-276: same BindingConfig except train_seed, same 800 expert demonstrations (results/semantic_subgoal_memory/source_demonstrations/demonstrations.npz), same 40 recovery trajectories (results/semantic_subgoal_memory_v3_engineering_retry/dagger/round_01 and round_02), same epochs, optimizers and random-stream offsets (train_seed, train_seed+1, train_seed+2), set_determinism(train_seed), CUDA. Training seeds are fixed here and never chosen after seeing results.",
+    "new_controller_output": "results/babyai_v4_state_component_replication_2026_11_12/controllers/seed_<train_seed>/ with controller.pt, summary.json, expert_history.json, anchored_history.json. The existing V5 checkpoint directory is never written. A directory that exists is never overwritten.",
+    "new_controller_identity": "After training, the summary.json written next to each controller.pt is that controller's identity reference; the runner must check the loaded metadata against it exactly before creating any environment.",
+    "training_attempts": "Each training seed is trained exactly once. A controller is never retrained, replaced or dropped because of its later outcomes."
+  },
+  "health_gate": {
+    "rule": "Measured on that controller's own formal roster: arm R succeeds on at least 75% of opportunities (integer test 4 * S_R >= 3 * n) and the fault-damage gate holds ((S_11 - S_00) * 10 >= n). A controller that fails is UNHEALTHY: its categories are not computed, it is reported as such, and it counts as not-replicated in the cross-controller rule. It is not replaced.",
+    "opportunity_rule": "A controller whose 20000-seed block yields fewer than the required opportunities is BLOCKED_INSUFFICIENT_FRESH_OPPORTUNITIES; the block is not extended and it counts as not-replicated."
+  },
+  "carrier": "Identical to V3 (ThreeStageOpenDoors num_doors=4, max_steps=720; same eligibility rule and step range 0..718; same outcome rule including the step-719 truncation rule; same runtime binding gymnasium 1.4.0, minigrid 3.1.0, torch 2.5.1+cu121, CUDA). See docs/babyai_v2_state_component_ablation_2026-11-07/SUPERVISOR_FROZEN_DECISIONS_V3_2026-11-11.json carrier and outcome_rule.",
+  "arms": {
+    "order": [
+      "00",
+      "10",
+      "01",
+      "11",
+      "R",
+      "N",
+      "Nz"
+    ],
+    "fault_arms": "00, 10, 01, 11 and R are exactly the V3 arms (forced Toggle=5 at the opportunity step; fault write to (2,2) for 00/10/01/11; restoration masks as in V3).",
+    "N": "No forced action. At the opportunity step the controller's own proposed action is executed and the step is handled exactly like an ordinary step (the ledger advances only on a visible valid Toggle, which cannot occur because the proposal is not Toggle by the eligibility rule). Task-hidden state is the forward output T*.",
+    "Nz": "Same as N, but immediately after that step the task-hidden state is set to zero (navigation hidden kept). Nothing else differs from N.",
+    "receipts": "N and Nz record the same matched prefix through the opportunity step and the consumed_state on the next step as the fault arms; the monitor is not run for N and Nz; their event record states forced_action=false.",
+    "identity_checks": "Per opportunity: 11 must equal R on success, reward and steps (as in V3). N and Nz share the exact prefix with the fault arms through the forward pass at the opportunity step."
+  },
+  "sample_sizes": {
+    "C0": "N and Nz only, 1000 fresh opportunities (2000 episodes). The five fault arms on C0 are already measured in V3 and are not rerun on the formal roster.",
+    "C1_to_C4": "All seven arms, 1000 fresh opportunities each (7000 episodes per controller).",
+    "seed_blocks": {
+      "C0": [
+        600000,
+        619999
+      ],
+      "C1": [
+        620000,
+        639999
+      ],
+      "C2": [
+        640000,
+        659999
+      ],
+      "C3": [
+        660000,
+        679999
+      ],
+      "C4": [
+        680000,
+        699999
+      ]
+    },
+    "seed_block_rule": "Ascending scan; the first n eligible seeds form the roster. A block is used only after the independent seed ledger SEED_LEDGER_V4_2026-11-12.json marks it CLEAN. If a block is USED, the fallback is the lowest 20000-seed block starting at a multiple of 20000 between 700000 and 999999 with no recorded use, fixed before any scan.",
+    "power_basis": "Set before any V4 outcome. Simulation with the V3 discordance rates on H (a about 0.1%, b about 2.9%) and the 12-bound family tail: probability of JOINT_WORSE is about 0.52 at n=500, 0.85 at n=700 and 0.99 at n=1000 (4000 draws each). n=1000 is used so that a true V3-sized effect would replicate under the 3-of-4 rule with high probability."
+  },
+  "statistics": {
+    "interval": "Paired difference of proportions with one-sided Clopper-Pearson bounds: lower = CPlower(a,n) - CPupper(b,n), upper = CPupper(a,n) - CPlower(b,n). CPlower(0,n)=0, CPupper(n,n)=1.",
+    "family": "Per controller, three contrasts H, L and S, each with two bounds: 6 bounds per controller.",
+    "tail_alpha_per_bound": 0.004166666666666667,
+    "tail_alpha_rule": "0.05 / 12 = 0.0041666... for C1..C4 (H, L, S, two bounds each, alpha 0.05 split over 12 for conservatism). For C0 only S is new; the same tail is used.",
+    "contrasts": {
+      "H": "Delta_H = mean(Y11 - Y10). a = #(Y11=1, Y10=0), b = #(Y11=0, Y10=1). Negative means restoring the old task-hidden state is worse than zeroing it after the fault.",
+      "L": "Delta_L = mean(Y11 - Y01). a = #(Y11=1, Y01=0), b = #(Y11=0, Y01=1).",
+      "S": "Delta_S = mean(YNz - YN). a = #(YNz=1, YN=0), b = #(YNz=0, YN=1). Positive means zeroing the task-hidden state helps even without a fault."
+    },
+    "categories_H_L": "Same as V3, evaluated in order: JOINT_WORSE if upper < 0; POSITIVE_INCREMENT if (a - b) * 10 >= n and lower > 0; NO_MEANINGFUL_INCREMENT if upper < 0.05; otherwise UNCERTAIN.",
+    "categories_S": "Evaluated in order: RESET_HELPS_WITHOUT_FAULT if lower > 0; RESET_HURTS_WITHOUT_FAULT if upper < 0; NO_EFFECT_WITHOUT_FAULT if upper < 0.02 and lower > -0.02; otherwise UNCERTAIN.",
+    "integer_rules": "All margin tests that can be written in integers are evaluated in integers: (a - b) * 10 >= n; 4 * S_R >= 3 * n; (S_11 - S_00) * 10 >= n. The 0.05 and 0.02 margins are compared with the Clopper-Pearson bounds as floats.",
+    "descriptive_only": [
+      "per-arm success counts",
+      "Delta_joint",
+      "exact two-sided McNemar p for H, L and S",
+      "fraction of failures ending in 100 consecutive Toggle actions, per arm",
+      "fraction of episodes whose first post-event action is Toggle, per arm",
+      "steps to success, 10 minus 11 and Nz minus N, where both succeed"
+    ]
+  },
+  "cross_controller_rule": {
+    "H_negative_replicates": "Claim 'restoring the old task-hidden state after the fault is worse than zeroing it' as replicated only if at least 3 of the 4 new controllers C1..C4 are healthy and JOINT_WORSE on H. 2 of 4: PARTIAL_REPLICATION. 0 or 1 of 4: NOT_REPLICATED. C0 (V3) is reported alongside and is not counted.",
+    "L_positive_replicates": "Same rule with POSITIVE_INCREMENT on L.",
+    "fault_specific": "Claim 'the harm of the old task-hidden state is specific to the post-fault situation' only if H replicates AND on at least 4 of the 5 controllers C0..C4 the S category is NO_EFFECT_WITHOUT_FAULT or RESET_HURTS_WITHOUT_FAULT. If at least 3 of 5 are RESET_HELPS_WITHOUT_FAULT, the claim is 'zeroing helps generally on this carrier', not fault-specific. Otherwise MIXED.",
+    "no_pooling": "Controllers are reported one by one. A pooled estimate across controllers may be reported as descriptive only and never decides a claim."
+  },
+  "development_regression": {
+    "purpose": "Engineering check that the V4 runner reproduces V3 exactly before any V4 inference.",
+    "C0_regression": "Scan 550000-550482 and run the five fault arms on the 48 old opportunities: scan rows and the 00/11/R arms must equal the V2/V3 dev regression exactly as in V3 (0 field mismatches, hidden difference <= 1e-4), and all five arms must equal the V3 dev regression receipts in V3_DEV_REGRESSION_2026_11_11 for the 4 smoke opportunities. N and Nz are run on the first 4 opportunities; receipts must be complete and accepted; their outcomes are development material only.",
+    "new_controller_smoke": "For each new controller, after training: scan seeds 550000-550482 (already used for development), take the first 8 opportunities, run all seven arms; receipts complete and accepted; 11 equals R; outcomes are development material only and are never used for inference. If fewer than 8 opportunities appear, use as many as found.",
+    "attempts": "At most three development attempts in total for the route; each in its own directory; earlier attempts kept."
+  },
+  "budget": {
+    "training_wall_clock_cap_seconds": 3600,
+    "development_wall_clock_cap_seconds": 5400,
+    "formal_wall_clock_cap_seconds_per_controller": {
+      "C0": 10800,
+      "C1": 18000,
+      "C2": 18000,
+      "C3": 18000,
+      "C4": 18000
+    },
+    "total_wall_clock_cap_seconds": 108000,
+    "output_cap_bytes_total": 32212254720,
+    "parallelism": "At most two formal processes at the same time on the single GPU, each for a different controller. Each process keeps its own budget ledger; the total cap is the sum."
+  },
+  "repair_policy": {
+    "before_formal": "Code changes before a controller's formal run writes its first opportunity file are development; they are bounded by the three development attempts and three implementation-review rounds. No frozen value may change.",
+    "after_formal_files": "If a repair is needed after any controller's formal run has written an opportunity file, that controller's directory is kept as aborted data, that controller is STOP_PROTOCOL_REPAIR_PENDING_REAUTHORIZATION, and the supervisor decides with the user. Other controllers' completed runs stand.",
+    "max_repairs": 1
+  },
+  "gates_before_formal": [
+    "candidate passes src.research_governance.next_step_evidence as GO_MINI",
+    "seed ledger SEED_LEDGER_V4_2026-11-12.json marks the controller's block CLEAN",
+    "independent admission review ADMISSION_REVIEW_V4_2026-11-12*_ZH.md latest round has exactly one line ADMISSION_VERDICT: PASS",
+    "development regression passes",
+    "independent implementation review INDEPENDENT_REVIEW_V4_ROUND*_ZH.md latest round has exactly one line REVIEW_VERDICT: PASS",
+    "the controller passed training and its smoke",
+    "the supervisor's GO_FORMAL_V4_2026-11-12.md exists with a line GO_FORMAL"
+  ],
+  "predictions_recorded_before_any_outcome": {
+    "H": "JOINT_WORSE replicates on at least 3 of 4 new controllers (the V3 mechanism, a stale Toggle intent kept in T, does not depend on the training seed).",
+    "L": "POSITIVE_INCREMENT on all healthy controllers (architectural).",
+    "S": "NO_EFFECT_WITHOUT_FAULT on most controllers (without the forced Toggle, the kept T matches the environment).",
+    "status": "Predictions from reading V3 data and source, not results. They have no weight in any decision rule."
+  },
+  "authorization": {
+    "granted_after_admission": [
+      "create files under the three V4 route directories",
+      "train the four new controllers once each, into the V4 results directory",
+      "load C0..C4 and build the frozen carrier",
+      "run the development regression and the formal runs exactly as frozen"
+    ],
+    "not_granted": [
+      "editing paper/, V3 or older results, candidates, preregistrations, locks or code",
+      "editing the V5 checkpoint directory or experiments/semantic_subgoal_memory_v5/",
+      "extra controllers, arms, seeds, a second task or a changed horizon",
+      "paper drafting or submission material",
+      "SHA-256 manifests",
+      "reading chat logs, D:\\CodexHome or D:\\CodexRecovery",
+      "git reset, git clean, deleting or overwriting results"
+    ]
+  },
+  "paper_drafting_authorized": false,
+  "revision_note": "Revised on 2026-11-12 by the supervising session before any V4 outcome existed (no controller trained, no V4 run, V4 results directory absent): new-controller sample size raised from 500 to 1000 after a power check, budgets raised accordingly. No threshold, category or rule was changed."
+}

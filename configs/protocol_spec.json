@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "candidate_id": "babyai-v4-state-component-replication-r3-2026-11-12",
+  "label": "GO_MINI",
+  "human_participation_required": false,
+  "frozen_contract": "docs/babyai_v4_state_component_replication_2026-11-12/SUPERVISOR_FROZEN_DECISIONS_V4_2026-11-12.json + docs/babyai_v4_state_component_replication_2026-11-12/SUPERVISOR_FROZEN_SUPPLEMENT_V4_R2_2026-11-12.json",
+  "reopens_killed_route": false,
+  "scope": {
+    "question": "Do the V3 component increments (H: restoring the old task-hidden state after the fault is worse than zeroing it; L: ledger repair carries almost all recovery) replicate on four controllers trained with the same recipe and different training seeds? Separately, what is the effect of zeroing the task-hidden state on the no-fault path (S = Nz - N)? H and S are reported as separate contextual effects, not as an identified interaction.",
+    "setting": "The same BabyAI three-stage open-doors carrier as V3; the V3 controller C0 (train seed 260716) plus four new semantic_bound controllers trained from the identical V5 recipe with training seeds 270001, 270011, 270021 and 270031 on the same demonstration and recovery data; one injected fault per opportunity; horizon 720. Seed blocks: C0 620000-639999, C1 640000-659999, C2 660000-679999, C3 680000-699999, C4 720000-739999.",
+    "not_claimed": [
+      "natural-error recovery benefit",
+      "generalization to another task, architecture or training data",
+      "a new recovery method",
+      "paper qualification or submission readiness",
+      "a fault-specific effect or an identified stale-intent mechanism"
+    ]
+  },
+  "evidence": {
+    "OBSERVATION_ID": {
+      "id": "V3_FORMAL_1000_PAIRS_JOINT_OVER_REPAIR",
+      "status": "PASS",
+      "summary": "V3 formal run (1000 fresh paired opportunities, five arms, recalculated three times with RECALC_VERDICT: MATCH): 00=27, 10=984, 01=23, 11=956, R=956. H (11 vs 10): a=1, b=29, interval [-0.0450,-0.0102], JOINT_WORSE. L (11 vs 01): a=933, b=0, POSITIVE_INCREMENT. Read-only description: all 29 opportunities where 10 succeeds and 11 fails end with 100 consecutive Toggle actions; the first post-event action is Toggle in 154/1000 for 11 and 0/1000 for 10.",
+      "sources": [
+        "docs/babyai_v2_state_component_ablation_2026-11-07/FINAL_VERDICT_V3_2026-11-11_ZH.md",
+        "docs/babyai_v2_state_component_ablation_2026-11-07/INDEPENDENT_RECALC_V3_2026-11-11_ZH.md",
+        "docs/babyai_v2_state_component_ablation_2026-11-07/supervisor_probes/mechanism_descriptive_probe.py"
+      ]
+    },
+    "LITERATURE_ID": {
+      "id": "V4_SYSTEMATIC_REVIEW_2026_11_12",
+      "status": "PASS",
+      "summary": "Systematic targeted review (LITERATURE_REVIEW_V4_2026-11-12_ZH.md, 19 references): no read work fixes the post-fault environment state and separately intervenes on an explicit progress ledger and a recurrent policy hidden state with paired recovery factors. Nearest neighbors: R2D2 (ICLR 2019; stored vs zero recurrent state and burn-in in replay training, read in full), AgentRewind (arXiv:2608.14380; system-level recovery component ablation, Table 5), Rollback the World, Keep the Reflection (arXiv:2609.18304; rollback depth vs retained reflection, Table 3). Claims stay narrow: not the first study of hidden-state reset, not the first recovery component ablation.",
+      "sources": [
+        "docs/babyai_v4_state_component_replication_2026-11-12/LITERATURE_REVIEW_V4_2026-11-12_ZH.md",
+        "https://iclr.cc/Conferences/2019/Schedule?showEvent=648",
+        "https://arxiv.org/html/2608.14380v1",
+        "https://arxiv.org/html/2609.18304"
+      ]
+    },
+    "MECHANISM_DELTA": {
+      "id": "REPLICATION_ACROSS_TRAINING_SEEDS_PLUS_NO_FAULT_RESET_CONTROL",
+      "status": "PASS",
+      "summary": "Two new elements relative to V3. (1) Four new controllers, so H and L are tested across training seeds with a pre-registered replication rule that separates REPLICATED, NOT_REPLICATED, INCONCLUSIVE and INSUFFICIENT_VALID_CONTROLLERS. (2) Two no-fault arms on every controller: N executes the controller's own proposal at the opportunity step; Nz does the same and zeroes the task-hidden state; S = Nz - N is the zeroing effect on the no-fault path, reported separately from H because the two paths differ in the executed action. A correct-ledger zeroed-T control after the fault (Rz) is not run because it is input-identical to arm 10 (checked on all 1000 V3 receipts by the supervisor and independently by the reviewer).",
+      "sources": [
+        "docs/babyai_v4_state_component_replication_2026-11-12/SUPERVISOR_FROZEN_DECISIONS_V4_2026-11-12.json",
+        "docs/babyai_v2_state_component_ablation_2026-11-07/PAPER_QUALIFICATION_REVIEW_V3_2026-11-12_ZH.md",
+        "experiments/semantic_subgoal_memory_v5/model.py",
+        "docs/babyai_v4_state_component_replication_2026-11-12/SUPERVISOR_FROZEN_SUPPLEMENT_V4_R2_2026-11-12.json"
+      ]
+    },
+    "REOPEN_CHECK": {
+      "id": "NOT_A_REOPENING_EXTENDS_V3",
+      "status": "PASS",
+      "summary": "V4 does not reopen a killed route. It extends the completed V3 ablation (verdict JOINT_OVER_REPAIR, next gate read-only paper qualification) after the supervisor's paper-qualification review named single-controller dependence and the missing no-fault control as the two blocking weaknesses. CP9R stays INVALID_PROTOCOL / STOP_PROTOCOL_REPAIR and is not touched.",
+      "sources": [
+        "docs/babyai_v2_state_component_ablation_2026-11-07/PAPER_QUALIFICATION_REVIEW_V3_2026-11-12_ZH.md",
+        "docs/babyai_cp9r_protocol_repair_2026-11-05/FINAL_VERDICT_ZH.md"
+      ]
+    },
+    "FALSIFIER_ID": {
+      "id": "V4_FROZEN_CONTRACT",
+      "status": "PASS",
+      "summary": "Frozen before any V4 outcome in SUPERVISOR_FROZEN_DECISIONS_V4_2026-11-12.json with SUPERVISOR_FROZEN_SUPPLEMENT_V4_R2_2026-11-12.json: training seeds 270001, 270011, 270021, 270031, each trained once and never replaced; health gate R >= 75% and fault damage >= 0.10; 1000 fresh opportunities per new controller and 1000 N/Nz pairs on C0 from ledger-checked blocks (C0 620000-639999, C1 640000-659999, C2 660000-679999, C3 680000-699999, C4 720000-739999); one-sided Clopper-Pearson bounds with tail 0.05/26 over the whole 26-bound family; categories for H, L and S; replication rules requiring at least 3 valid new controllers before any replication or non-replication claim; development regression that must reproduce V3 exactly; budgets and repair policy.",
+      "sources": [
+        "docs/babyai_v4_state_component_replication_2026-11-12/SUPERVISOR_FROZEN_DECISIONS_V4_2026-11-12.json",
+        "docs/babyai_v4_state_component_replication_2026-11-12/SUPERVISOR_FROZEN_SUPPLEMENT_V4_R2_2026-11-12.json",
+        "docs/babyai_v4_state_component_replication_2026-11-12/SEED_LEDGER_V4_2026-11-12.json",
+        "docs/babyai_v4_state_component_replication_2026-11-12/SEED_LEDGER_V4_ADDENDUM_2026-11-12.json"
+      ]
+    }
+  },
+  "experiment": {
+    "authorized": true,
+    "type": "bounded_mini",
+    "max_duration_hours": 30,
+    "resource_ceiling": "Training four controllers at most 3600 s; development at most 5400 s over at most three attempts; formal runs at most 10800 s for C0 (N/Nz, 1000 opportunities) and 18000 s for each of C1-C4 (seven arms, 1000 opportunities); all together at most 108000 s and 30 GB output; at most two formal processes at once.",
+    "success_criterion": "Valid controllers have complete accepted receipts, 11 equal to R on every opportunity, and a passed health gate. Replication is judged only when at least 3 of the 4 new controllers are valid. Then H is REPLICATED if at least 3 valid new controllers are JOINT_WORSE on H, and L is REPLICATED if at least 3 valid new controllers are POSITIVE_INCREMENT on L. S is reported per controller with category counts and no cross-controller claim.",
+    "kill_criterion": "If fewer than 3 of the 4 new controllers are valid, both H and L are INSUFFICIENT_VALID_CONTROLLERS: neither replicated nor not replicated, and no statement that the V3 result is controller-specific is allowed. With at least 3 valid new controllers: H is NOT_REPLICATED if at least 2 valid new controllers are NO_MEANINGFUL_INCREMENT or POSITIVE_INCREMENT on H; L is NOT_REPLICATED if at least 2 valid new controllers are JOINT_WORSE or NO_MEANINGFUL_INCREMENT on L; any other pattern is INCONCLUSIVE. Only NOT_REPLICATED supports saying the V3 result does not hold across training seeds. Any technical stop, budget cap, insufficient opportunities or second repair ends that controller with no category and makes it not valid.",
+    "max_repairs": 1,
+    "paper_claim_authorized": false
+  },
+  "after_result": "The next gate is an updated read-only paper-qualification review. No drafting is authorized by this record.",
+  "supersedes": "CANDIDATE_V4_2026-11-12.json and CANDIDATE_V4_R2_2026-11-12.json stay on disk unchanged. R3 restates the replication rules of SUPERVISOR_FROZEN_SUPPLEMENT_V4_R2_2026-11-12.json verbatim in the experiment criteria (admission round 2, F4 residual). No experiment value changed."
+}

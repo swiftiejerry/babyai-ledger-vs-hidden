@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Raw traces are archived separately (see data/DATA_DEPOSITION_MANIFEST.md)
+data/raw/
+
+# Transient build output
+*.tmp
+*.log
+~$*
+.DS_Store
+Thumbs.db
+
+# LaTeX intermediates (figures are committed as final exports only)
+*.aux
+*.out
+*.synctex.gz
+
+# NOTE: controller weights under data/weights/ are intentionally versioned.
+# They total about 7.2 MB and are central to reproducibility; they are not
+# covered by the "*.pt" exclusion that a large-model repository would use.

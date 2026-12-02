@@ -1,0 +1,39 @@
+% Requires \usepackage{booktabs,graphicx,array}
+\begin{table*}[t]
+\centering
+\caption{Online Resource Table S2: controller architecture, training hyperparameters, and cohort protocol configuration.}
+\label{tab:architecture-protocol}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\textbf{Part A. Dual-state policy architecture and two-stage training recipe}\\[2pt]
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{13.1cm}@{}}
+\toprule
+Component & Specification \\
+\midrule
+Policy / schema & semantic\_\allowbreak{}bound (explicit\_\allowbreak{}target\_\allowbreak{}binding\_\allowbreak{}checkpoint\_\allowbreak{}v5); parameter count 365,944 \\
+Observation \& carrier & ThreeStageOpenDoors (num\_\allowbreak{}doors = 4, max\_\allowbreak{}steps = 720, 7$\times$7$\times$3 egocentric grid, 4 directions, 7 discrete actions) \\
+Visual encoder & Embedding dims object = 8, color = 4, state = 4 + 2 target-binding channels (cell\_\allowbreak{}dim = 18) $\to$ 2 $\times$ Conv2d(32, 3$\times$3, pad = 1, ReLU) $\to$ Linear(128) \\
+Mission \& target encoders & Mission Embedding(16) + GRU(16); active target color Embedding(16) (NO\_\allowbreak{}TARGET = 6) \\
+Dual recurrent states & Navigation GRUCell(140 $\to$ 128) (N*, direction embedding 4, previous-action embedding 8); Task GRUCell(160 $\to$ 64) (T*, masked reset per step) \\
+Policy head \& binding bias & Linear(192 $\to$ 7) + learnable softplus Toggle bias (init = 4.0) applied to action = 5 on a closed matching target door \\
+Optimization \& training recipe & AdamW, batch\_\allowbreak{}size = 16, weight\_\allowbreak{}decay = 1e-5, gradient\_\allowbreak{}clip = 1.0; Phase 1 expert pretraining (50 epochs, 800 expert trajectories, lr = 3e-4); Phase 2 anchored fine-tuning (12 epochs, 800 expert + 40 recovery trajectories, lr = 1e-4) \\
+Runtime stack & CUDA GPU, PyTorch 2.5.1+cu121, Gymnasium 1.4.0, MiniGrid 3.1.0 \\
+\bottomrule
+\end{tabular}
+\par\vspace{8pt}
+\textbf{Part B. Five-controller cohort seeds, budgets, and evaluation summary}\\[2pt]
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}l r r l r l r l >{\raggedright\arraybackslash}p{3.6cm}@{}}
+\toprule
+Controller & Train seed & Train time (s) & Eval seed block & Wall cap (s) & Scanned seeds & Transitions & Paired opportunities & Status \\
+\midrule
+C0 & 260716 & 143.4 & 620000--639999 & 10,800 & 2,122 & 75,350 & 0 eligible & NOT\_\allowbreak{}RUN / INCOMPLETE (effect UNKNOWN) \\
+C1 & 270001 & 288.5 & 640000--659999 & 18,000 & 12,325 & 2,440,911 & 1,000 (7,000 ep.) & VALID\_\allowbreak{}RUN (all gates PASS) \\
+C2 & 270011 & 283.3 & 660000--679999 & 18,000 & Stopped (seed 663315) & 1,699,209 & 428 / 1,000 (2,996 ep.) & INCOMPLETE / STOP\_\allowbreak{}BUDGET\_\allowbreak{}ESTIMATE \\
+C3 & 270021 & 294.5 & 680000--699999 & 18,000 & 15,469 & 2,894,423 & 1,000 (7,000 ep.) & VALID\_\allowbreak{}RUN (all gates PASS) \\
+C4 & 270031 & 295.5 & 720000--739999 & 18,000 & 11,292 & 3,052,727 & 1,000 (7,000 ep.) & VALID\_\allowbreak{}RUN (all gates PASS) \\
+\bottomrule
+\end{tabular}
+}
+\parbox{\textwidth}{\scriptsize \textit{Notes.} Part A is read from the frozen model, contract, and pipeline sources and from the RUN\_\allowbreak{}METADATA checkpoints; the parameter count is 365,944 and the binding bias is applied to action = 5 (Toggle) on a closed matching target door. In Part B, C0 uses an independently trained baseline checkpoint (seed 260716) built with the same recipe and could not generate eligible paired opportunities under single-process throughput degradation (effect UNKNOWN); C2 stopped at 428/1,000 under STOP\_\allowbreak{}BUDGET\_\allowbreak{}ESTIMATE. All five controller weights are independently trained, and the evaluation seed blocks are strictly disjoint. C1/C3/C4 completed 1,000 paired opportunities (7,000 episodes each) and passed all gates. Incomplete controllers are not zero.}
+\end{table*}

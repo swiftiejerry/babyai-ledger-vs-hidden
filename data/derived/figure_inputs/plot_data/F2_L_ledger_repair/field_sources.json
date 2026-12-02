@@ -1,0 +1,80 @@
+{
+  "purpose": "Single-contrast plot input; contains only this contrast for C1, C3, and C4.",
+  "contrast": "L",
+  "contrast_title": "Ledger repair increment",
+  "treated_arm": "11",
+  "comparator_arm": "01",
+  "scientific_role": "Primary result.",
+  "definition": "Paired difference 11 minus 01 under the controlled fault. Both arms retain task-hidden T*; only arm 11 repairs the explicit ledger.",
+  "source_root": "D:\\AI-Scientist-v2\\when-memory-hurts-publish",
+  "plot_value_sources": {
+    "primary_summary_table": "顶刊绘图借鉴/babyai_state_repair/source/data/figure_data.json",
+    "companion_csv": "顶刊绘图借鉴/babyai_state_repair/source/data/effects.csv",
+    "source_field_map": "顶刊绘图借鉴/babyai_state_repair/source/data/field_sources.json",
+    "extraction_script": "顶刊绘图借鉴/babyai_state_repair/source/extract_v4.py"
+  },
+  "interval_method": {
+    "name": "Frozen paired Clopper-Pearson difference bounds",
+    "tail_alpha_per_bound": "0.05/26",
+    "ordinary_95_percent_ci": false,
+    "n_unit": "paired opportunities, not episodes and not controllers"
+  },
+  "display_fields": {
+    "estimate_pp": "estimate_proportion multiplied by 100; display transformation only",
+    "lower_pp": "lower_proportion multiplied by 100; display transformation only",
+    "upper_pp": "upper_proportion multiplied by 100; display transformation only"
+  },
+  "records": {
+    "C1": {
+      "run_id": "V4_FORMAL_C1_2026_11_12",
+      "summary_path": "results/babyai_v4_state_component_replication_2026_11_12/C1/V4_FORMAL_C1_2026_11_12/RECALCULATED_SUMMARY.json",
+      "receipt_path": "results/babyai_v4_state_component_replication_2026_11_12/C1/V4_FORMAL_C1_2026_11_12/FINAL_RECEIPT.json",
+      "estimate": "contrasts.L.estimate",
+      "lower": "contrasts.L.interval.lower",
+      "upper": "contrasts.L.interval.upper",
+      "paired_opportunities": "contrasts.L.n",
+      "category": "contrasts.L.category",
+      "discordant_treated_only": "contrasts.L.a",
+      "discordant_comparator_only": "contrasts.L.b",
+      "success_treated": "success_counts.11",
+      "success_comparator": "success_counts.01",
+      "plotting_source_row": "figure_data.rows[controller=C1,contrast=L]"
+    },
+    "C3": {
+      "run_id": "V4_FORMAL_C3_2026_11_12",
+      "summary_path": "results/babyai_v4_state_component_replication_2026_11_12/C3/V4_FORMAL_C3_2026_11_12/RECALCULATED_SUMMARY.json",
+      "receipt_path": "results/babyai_v4_state_component_replication_2026_11_12/C3/V4_FORMAL_C3_2026_11_12/FINAL_RECEIPT.json",
+      "estimate": "contrasts.L.estimate",
+      "lower": "contrasts.L.interval.lower",
+      "upper": "contrasts.L.interval.upper",
+      "paired_opportunities": "contrasts.L.n",
+      "category": "contrasts.L.category",
+      "discordant_treated_only": "contrasts.L.a",
+      "discordant_comparator_only": "contrasts.L.b",
+      "success_treated": "success_counts.11",
+      "success_comparator": "success_counts.01",
+      "plotting_source_row": "figure_data.rows[controller=C3,contrast=L]"
+    },
+    "C4": {
+      "run_id": "V4_FORMAL_C4_2026_11_12",
+      "summary_path": "results/babyai_v4_state_component_replication_2026_11_12/C4/V4_FORMAL_C4_2026_11_12/RECALCULATED_SUMMARY.json",
+      "receipt_path": "results/babyai_v4_state_component_replication_2026_11_12/C4/V4_FORMAL_C4_2026_11_12/FINAL_RECEIPT.json",
+      "estimate": "contrasts.L.estimate",
+      "lower": "contrasts.L.interval.lower",
+      "upper": "contrasts.L.interval.upper",
+      "paired_opportunities": "contrasts.L.n",
+      "category": "contrasts.L.category",
+      "discordant_treated_only": "contrasts.L.a",
+      "discordant_comparator_only": "contrasts.L.b",
+      "success_treated": "success_counts.11",
+      "success_comparator": "success_counts.01",
+      "plotting_source_row": "figure_data.rows[controller=C4,contrast=L]"
+    }
+  },
+  "excluded_runs": {
+    "C2": "INCOMPLETE, 428/1000 paired opportunities, no final receipt; excluded, never encode as zero.",
+    "C0": "No eligible opportunity and resource-stopped; effect UNKNOWN; excluded, never encode as zero."
+  },
+  "raw_episode_traces_copied": false,
+  "raw_data_scope_note": "This bundle contains every value needed to draw the selected summary effect plot. It does not duplicate the underlying multi-gigabyte episode traces; canonical source paths remain in records."
+}

@@ -1,0 +1,539 @@
+{
+  "schema": "NATURAL_EVENT_OBSERVABILITY_V2",
+  "task": "P1_NATURAL_INVALID_TOGGLE_RECOVERY",
+  "revision": "post_audit_2026-11-18",
+  "arm_audited": "N",
+  "front_cell": [
+    3,
+    5
+  ],
+  "toggle_action": 5,
+  "door_object_index": 4,
+  "door_closed_state": 1,
+  "class_definitions": {
+    "front_is_current_target_door": "front cell is a closed door whose colour == subgoals[stage_before]",
+    "front_is_completed_stage_door": "front cell is a closed door whose colour is a subgoal strictly BEFORE stage_before",
+    "front_is_future_stage_door": "front cell is a closed door whose colour is a subgoal strictly AFTER stage_before",
+    "front_is_task_distractor_door": "front cell is a closed door whose colour appears in no subgoal",
+    "front_is_not_a_closed_door": "front cell is not a door, or the door is not closed (open/locked)",
+    "front_undecodable_or_field_missing": "no observation for this step, malformed image, or unusable stage/subgoals"
+  },
+  "denominator_definitions": {
+    "trace_rows": "every step row of the N-arm trace, all three controllers summed",
+    "rows_with_observation": "rows where a pre-action observation is retained in the receipt",
+    "proposed_toggle_rows": "rows whose proposed_action field is exactly the int 5",
+    "executed_toggle_rows": "rows whose executed_action field is exactly the int 5",
+    "executed_with_obs": "PRIMARY classification denominator: executed==5 AND observation present"
+  },
+  "fixtures": {
+    "fixtures": [
+      {
+        "case": "current_target_door",
+        "stage_before": 1,
+        "front_cell": [
+          4,
+          4,
+          1
+        ],
+        "observation_provenance": "matched_prefix.pre_action_input",
+        "class": "front_is_current_target_door",
+        "expected_class": "front_is_current_target_door",
+        "proposed": 5,
+        "executed": 5,
+        "expected_proposed": 5,
+        "expected_executed": 5,
+        "pass": true
+      },
+      {
+        "case": "past_completed_door",
+        "stage_before": 1,
+        "front_cell": [
+          4,
+          2,
+          1
+        ],
+        "observation_provenance": "matched_prefix.pre_action_input",
+        "class": "front_is_completed_stage_door",
+        "expected_class": "front_is_completed_stage_door",
+        "proposed": 5,
+        "executed": 5,
+        "expected_proposed": 5,
+        "expected_executed": 5,
+        "pass": true
+      },
+      {
+        "case": "future_stage_door",
+        "stage_before": 1,
+        "front_cell": [
+          4,
+          0,
+          1
+        ],
+        "observation_provenance": "matched_prefix.pre_action_input",
+        "class": "front_is_future_stage_door",
+        "expected_class": "front_is_future_stage_door",
+        "proposed": 5,
+        "executed": 5,
+        "expected_proposed": 5,
+        "expected_executed": 5,
+        "pass": true
+      },
+      {
+        "case": "task_distractor_door",
+        "stage_before": 1,
+        "front_cell": [
+          4,
+          5,
+          1
+        ],
+        "observation_provenance": "matched_prefix.pre_action_input",
+        "class": "front_is_task_distractor_door",
+        "expected_class": "front_is_task_distractor_door",
+        "proposed": 5,
+        "executed": 5,
+        "expected_proposed": 5,
+        "expected_executed": 5,
+        "pass": true
+      },
+      {
+        "case": "open_door_not_closed",
+        "stage_before": 1,
+        "front_cell": [
+          4,
+          4,
+          0
+        ],
+        "observation_provenance": "matched_prefix.pre_action_input",
+        "class": "front_is_not_a_closed_door",
+        "expected_class": "front_is_not_a_closed_door",
+        "proposed": 5,
+        "executed": 5,
+        "expected_proposed": 5,
+        "expected_executed": 5,
+        "pass": true
+      },
+      {
+        "case": "wall_in_front",
+        "stage_before": 1,
+        "front_cell": [
+          1,
+          0,
+          0
+        ],
+        "observation_provenance": "matched_prefix.pre_action_input",
+        "class": "front_is_not_a_closed_door",
+        "expected_class": "front_is_not_a_closed_door",
+        "proposed": 5,
+        "executed": 5,
+        "expected_proposed": 5,
+        "expected_executed": 5,
+        "pass": true
+      },
+      {
+        "case": "proposal_only_not_executed",
+        "stage_before": 1,
+        "front_cell": [
+          4,
+          4,
+          1
+        ],
+        "observation_provenance": "matched_prefix.pre_action_input",
+        "class": "front_is_current_target_door",
+        "expected_class": "front_is_current_target_door",
+        "proposed": 5,
+        "executed": 2,
+        "expected_proposed": 5,
+        "expected_executed": 2,
+        "pass": true
+      },
+      {
+        "case": "executed_without_proposal",
+        "stage_before": 1,
+        "front_cell": [
+          4,
+          4,
+          1
+        ],
+        "observation_provenance": "matched_prefix.pre_action_input",
+        "class": "front_is_current_target_door",
+        "expected_class": "front_is_current_target_door",
+        "proposed": 2,
+        "executed": 5,
+        "expected_proposed": 2,
+        "expected_executed": 5,
+        "pass": true
+      },
+      {
+        "case": "missing_observation",
+        "stage_before": 1,
+        "front_cell": null,
+        "observation_provenance": null,
+        "class": "front_undecodable_or_field_missing",
+        "expected_class": "front_undecodable_or_field_missing",
+        "proposed": 5,
+        "executed": 5,
+        "expected_proposed": 5,
+        "expected_executed": 5,
+        "pass": true
+      },
+      {
+        "case": "stage_out_of_range",
+        "stage_before": 3,
+        "front_cell": [
+          4,
+          4,
+          1
+        ],
+        "observation_provenance": "matched_prefix.pre_action_input",
+        "class": "front_undecodable_or_field_missing",
+        "expected_class": "front_undecodable_or_field_missing",
+        "proposed": 5,
+        "executed": 5,
+        "expected_proposed": 5,
+        "expected_executed": 5,
+        "pass": true
+      },
+      {
+        "case": "truncated_image",
+        "stage_before": 1,
+        "front_cell": null,
+        "observation_provenance": "matched_prefix.pre_action_input",
+        "class": "front_undecodable_or_field_missing",
+        "expected_class": "front_undecodable_or_field_missing",
+        "proposed": 5,
+        "executed": 5,
+        "expected_proposed": 5,
+        "expected_executed": 5,
+        "pass": true
+      },
+      {
+        "case": "string_color_cell",
+        "stage_before": 1,
+        "front_cell": null,
+        "observation_provenance": "matched_prefix.pre_action_input",
+        "class": "front_undecodable_or_field_missing",
+        "expected_class": "front_undecodable_or_field_missing",
+        "proposed": 5,
+        "executed": 5,
+        "expected_proposed": 5,
+        "expected_executed": 5,
+        "pass": true
+      },
+      {
+        "case": "boolean_color_cell",
+        "stage_before": 1,
+        "front_cell": null,
+        "observation_provenance": "matched_prefix.pre_action_input",
+        "class": "front_undecodable_or_field_missing",
+        "expected_class": "front_undecodable_or_field_missing",
+        "proposed": 5,
+        "executed": 5,
+        "expected_proposed": 5,
+        "expected_executed": 5,
+        "pass": true
+      },
+      {
+        "case": "decision_input_observation",
+        "stage_before": 0,
+        "front_cell": [
+          4,
+          2,
+          1
+        ],
+        "observation_provenance": "decision_input",
+        "class": "front_is_current_target_door",
+        "expected_class": "front_is_current_target_door",
+        "proposed": 5,
+        "executed": 5,
+        "expected_proposed": 5,
+        "expected_executed": 5,
+        "pass": true
+      }
+    ],
+    "all_pass": true,
+    "n_cases": 14,
+    "n_fail": 0
+  },
+  "controllers": {
+    "C1": {
+      "opportunities": 1000,
+      "arm": "N",
+      "trace_rows": 46720,
+      "rows_with_observation": 14437,
+      "rows_without_observation": 32283,
+      "observation_sources": {
+        "matched_prefix.pre_action_input": 13437,
+        "decision_input": 1000
+      },
+      "proposed_toggle_rows": 21272,
+      "executed_toggle_rows": 21272,
+      "proposed_and_executed": 21272,
+      "proposed_only_not_executed": 0,
+      "executed_only_not_proposed": 0,
+      "neither_action": 25448,
+      "action_field_missing_rows": 0,
+      "action_type_violation_rows": 0,
+      "ledger_advanced_true_rows": 1975,
+      "ledger_advanced_type_violations": 0,
+      "forced_toggle_field_values": {
+        "False": 13437
+      },
+      "executed_toggle_front_class": {
+        "front_is_current_target_door": 1268,
+        "front_is_completed_stage_door": 0,
+        "front_is_future_stage_door": 24,
+        "front_is_task_distractor_door": 537,
+        "front_is_not_a_closed_door": 543,
+        "front_undecodable_or_field_missing": 0
+      },
+      "executed_toggle_front_class_with_ledger_advanced": {
+        "front_is_current_target_door": 1268,
+        "front_is_completed_stage_door": 0,
+        "front_is_future_stage_door": 0,
+        "front_is_task_distractor_door": 0,
+        "front_is_not_a_closed_door": 0,
+        "front_undecodable_or_field_missing": 0
+      },
+      "executed_toggle_non_current_target_total": 1104,
+      "proposed_toggle_front_class_calibration": {
+        "front_is_current_target_door": 1268,
+        "front_is_completed_stage_door": 0,
+        "front_is_future_stage_door": 24,
+        "front_is_task_distractor_door": 537,
+        "front_is_not_a_closed_door": 543,
+        "front_undecodable_or_field_missing": 0
+      },
+      "proposed_toggle_non_current_target_total": 1104,
+      "pre_action_provenance": {
+        "event_step_pre_obs_differs_from_post_obs": 1000,
+        "event_step_pre_obs_equals_post_obs": 0,
+        "post_equals_next_pre_checked": 13437,
+        "post_equals_next_pre_ok": 13437,
+        "continuity_rate": 1.0
+      },
+      "prefix_step_min": 3,
+      "prefix_step_max": 360,
+      "bad_missions": [],
+      "reconciliation": {
+        "executed_toggle_denominator": 21272,
+        "executed_with_obs": 2372,
+        "executed_without_obs": 18900,
+        "obs_plus_no_obs": 21272,
+        "class_sum": 2372,
+        "class_sum_equals_with_obs": true,
+        "with_obs_plus_no_obs_equals_executed": true,
+        "proposed_toggle_denominator": 21272,
+        "proposed_with_obs": 2372,
+        "proposed_without_obs": 18900,
+        "proposed_class_sum": 2372,
+        "proposed_class_sum_equals_with_obs": true,
+        "proposed_with_obs_plus_without_equals_denominator": true,
+        "proposal_executed_partition": true,
+        "rows_with_obs_plus_missing_equals_trace": true,
+        "all_reconciled": true
+      }
+    },
+    "C3": {
+      "opportunities": 1000,
+      "arm": "N",
+      "trace_rows": 80397,
+      "rows_with_observation": 13578,
+      "rows_without_observation": 66819,
+      "observation_sources": {
+        "matched_prefix.pre_action_input": 12578,
+        "decision_input": 1000
+      },
+      "proposed_toggle_rows": 49276,
+      "executed_toggle_rows": 49276,
+      "proposed_and_executed": 49276,
+      "proposed_only_not_executed": 0,
+      "executed_only_not_proposed": 0,
+      "neither_action": 31121,
+      "action_field_missing_rows": 0,
+      "action_type_violation_rows": 0,
+      "ledger_advanced_true_rows": 1978,
+      "ledger_advanced_type_violations": 0,
+      "forced_toggle_field_values": {
+        "False": 12578
+      },
+      "executed_toggle_front_class": {
+        "front_is_current_target_door": 1290,
+        "front_is_completed_stage_door": 0,
+        "front_is_future_stage_door": 35,
+        "front_is_task_distractor_door": 0,
+        "front_is_not_a_closed_door": 2,
+        "front_undecodable_or_field_missing": 0
+      },
+      "executed_toggle_front_class_with_ledger_advanced": {
+        "front_is_current_target_door": 1290,
+        "front_is_completed_stage_door": 0,
+        "front_is_future_stage_door": 0,
+        "front_is_task_distractor_door": 0,
+        "front_is_not_a_closed_door": 0,
+        "front_undecodable_or_field_missing": 0
+      },
+      "executed_toggle_non_current_target_total": 37,
+      "proposed_toggle_front_class_calibration": {
+        "front_is_current_target_door": 1290,
+        "front_is_completed_stage_door": 0,
+        "front_is_future_stage_door": 35,
+        "front_is_task_distractor_door": 0,
+        "front_is_not_a_closed_door": 2,
+        "front_undecodable_or_field_missing": 0
+      },
+      "proposed_toggle_non_current_target_total": 37,
+      "pre_action_provenance": {
+        "event_step_pre_obs_differs_from_post_obs": 1000,
+        "event_step_pre_obs_equals_post_obs": 0,
+        "post_equals_next_pre_checked": 12578,
+        "post_equals_next_pre_ok": 12578,
+        "continuity_rate": 1.0
+      },
+      "prefix_step_min": 3,
+      "prefix_step_max": 35,
+      "bad_missions": [],
+      "reconciliation": {
+        "executed_toggle_denominator": 49276,
+        "executed_with_obs": 1327,
+        "executed_without_obs": 47949,
+        "obs_plus_no_obs": 49276,
+        "class_sum": 1327,
+        "class_sum_equals_with_obs": true,
+        "with_obs_plus_no_obs_equals_executed": true,
+        "proposed_toggle_denominator": 49276,
+        "proposed_with_obs": 1327,
+        "proposed_without_obs": 47949,
+        "proposed_class_sum": 1327,
+        "proposed_class_sum_equals_with_obs": true,
+        "proposed_with_obs_plus_without_equals_denominator": true,
+        "proposal_executed_partition": true,
+        "rows_with_obs_plus_missing_equals_trace": true,
+        "all_reconciled": true
+      }
+    },
+    "C4": {
+      "opportunities": 1000,
+      "arm": "N",
+      "trace_rows": 139485,
+      "rows_with_observation": 14188,
+      "rows_without_observation": 125297,
+      "observation_sources": {
+        "matched_prefix.pre_action_input": 13188,
+        "decision_input": 1000
+      },
+      "proposed_toggle_rows": 103356,
+      "executed_toggle_rows": 103356,
+      "proposed_and_executed": 103356,
+      "proposed_only_not_executed": 0,
+      "executed_only_not_proposed": 0,
+      "neither_action": 36129,
+      "action_field_missing_rows": 0,
+      "action_type_violation_rows": 0,
+      "ledger_advanced_true_rows": 1915,
+      "ledger_advanced_type_violations": 0,
+      "forced_toggle_field_values": {
+        "False": 13188
+      },
+      "executed_toggle_front_class": {
+        "front_is_current_target_door": 1171,
+        "front_is_completed_stage_door": 50,
+        "front_is_future_stage_door": 60,
+        "front_is_task_distractor_door": 0,
+        "front_is_not_a_closed_door": 162,
+        "front_undecodable_or_field_missing": 0
+      },
+      "executed_toggle_front_class_with_ledger_advanced": {
+        "front_is_current_target_door": 1171,
+        "front_is_completed_stage_door": 0,
+        "front_is_future_stage_door": 0,
+        "front_is_task_distractor_door": 0,
+        "front_is_not_a_closed_door": 0,
+        "front_undecodable_or_field_missing": 0
+      },
+      "executed_toggle_non_current_target_total": 272,
+      "proposed_toggle_front_class_calibration": {
+        "front_is_current_target_door": 1171,
+        "front_is_completed_stage_door": 50,
+        "front_is_future_stage_door": 60,
+        "front_is_task_distractor_door": 0,
+        "front_is_not_a_closed_door": 162,
+        "front_undecodable_or_field_missing": 0
+      },
+      "proposed_toggle_non_current_target_total": 272,
+      "pre_action_provenance": {
+        "event_step_pre_obs_differs_from_post_obs": 996,
+        "event_step_pre_obs_equals_post_obs": 4,
+        "post_equals_next_pre_checked": 13188,
+        "post_equals_next_pre_ok": 13188,
+        "continuity_rate": 1.0
+      },
+      "prefix_step_min": 3,
+      "prefix_step_max": 59,
+      "bad_missions": [],
+      "reconciliation": {
+        "executed_toggle_denominator": 103356,
+        "executed_with_obs": 1443,
+        "executed_without_obs": 101913,
+        "obs_plus_no_obs": 103356,
+        "class_sum": 1443,
+        "class_sum_equals_with_obs": true,
+        "with_obs_plus_no_obs_equals_executed": true,
+        "proposed_toggle_denominator": 103356,
+        "proposed_with_obs": 1443,
+        "proposed_without_obs": 101913,
+        "proposed_class_sum": 1443,
+        "proposed_class_sum_equals_with_obs": true,
+        "proposed_with_obs_plus_without_equals_denominator": true,
+        "proposal_executed_partition": true,
+        "rows_with_obs_plus_missing_equals_trace": true,
+        "all_reconciled": true
+      }
+    }
+  },
+  "cross_controller_sums": {
+    "opportunities": 3000,
+    "trace_rows": 266602,
+    "rows_with_observation": 42203,
+    "rows_without_observation": 224399,
+    "proposed_toggle_rows": 173904,
+    "executed_toggle_rows": 173904,
+    "proposed_and_executed": 173904,
+    "proposed_only_not_executed": 0,
+    "executed_only_not_proposed": 0,
+    "neither_action": 92698,
+    "ledger_advanced_true_rows": 5868,
+    "executed_toggle_front_class": {
+      "front_is_current_target_door": 3729,
+      "front_is_completed_stage_door": 50,
+      "front_is_future_stage_door": 119,
+      "front_is_task_distractor_door": 537,
+      "front_is_not_a_closed_door": 707,
+      "front_undecodable_or_field_missing": 0
+    },
+    "proposed_toggle_front_class_calibration": {
+      "front_is_current_target_door": 3729,
+      "front_is_completed_stage_door": 50,
+      "front_is_future_stage_door": 119,
+      "front_is_task_distractor_door": 537,
+      "front_is_not_a_closed_door": 707,
+      "front_undecodable_or_field_missing": 0
+    },
+    "note": "Sums are reported for reconciliation only. They are not a pooled estimate: the three controllers are separate models."
+  },
+  "retired_arithmetic_check": {
+    "claim_in_original_report": 1406,
+    "recomputed_non_current_classified_executed": 1413,
+    "recomputed_non_current_classified_proposal": 1413,
+    "classified_rows_total_executed": 5142,
+    "unclassifiable_toggle_rows": 168762,
+    "old_component_sum": 1413,
+    "old_components": {
+      "old_future_sublabel": 169,
+      "old_distractor": 537,
+      "old_not_closed_door": 707
+    },
+    "old_components_sum_to_1413_not_1406": true,
+    "recomputed_matches_old_component_sum": true,
+    "verdict": "The original 1406 is arithmetically wrong even by its own components (24+537+543 / 35+2 / 110+162 = 1413). The corrected classified non-current count is 1413 under both the proposal and the executed denominator; the executed denominator is the one this revision adopts as primary."
+  }
+}

@@ -1,0 +1,329 @@
+{
+  "evidence_type": "FORMAL_RAW_RECALCULATION",
+  "code_independence": "Does not import V4 runner, recalc, stats, or state_core modules.",
+  "controllers": {
+    "C0": {
+      "controller_id": "C0",
+      "data_kind": "FORMAL_RAW",
+      "n": 0,
+      "expected_n": 1000,
+      "success_counts": {},
+      "arm_opportunity_counts": {},
+      "expected_episode_count": 2000,
+      "observed_episode_count": 0,
+      "opportunity_files_gate": false,
+      "arm_completeness_gate": false,
+      "success_receipt_vs_final_trace_gate": true,
+      "opportunity_context_gate": true,
+      "roster_gate": false,
+      "roster_reason": "BLIND_OPPORTUNITY_SCAN.json is absent",
+      "seed_block": [
+        620000,
+        639999
+      ],
+      "11_equals_R_outcome_reward_steps": true,
+      "technical_gate": false,
+      "reference_health_gate": null,
+      "fault_damage_gate": null,
+      "formal_raw_valid_for_contrasts": false,
+      "status": "FORMAL_RAW_INVALID",
+      "valid_for_replication": false
+    },
+    "C1": {
+      "controller_id": "C1",
+      "data_kind": "FORMAL_RAW",
+      "n": 1000,
+      "expected_n": 1000,
+      "success_counts": {
+        "00": 38,
+        "10": 953,
+        "01": 71,
+        "11": 940,
+        "R": 940,
+        "N": 970,
+        "Nz": 977
+      },
+      "arm_opportunity_counts": {
+        "00": 1000,
+        "10": 1000,
+        "01": 1000,
+        "11": 1000,
+        "R": 1000,
+        "N": 1000,
+        "Nz": 1000
+      },
+      "expected_episode_count": 7000,
+      "observed_episode_count": 7000,
+      "opportunity_files_gate": true,
+      "arm_completeness_gate": true,
+      "success_receipt_vs_final_trace_gate": true,
+      "opportunity_context_gate": true,
+      "roster_gate": true,
+      "roster_reason": "accepted",
+      "seed_block": [
+        640000,
+        659999
+      ],
+      "11_equals_R_outcome_reward_steps": true,
+      "technical_gate": true,
+      "reference_health_gate": true,
+      "fault_damage_gate": true,
+      "H": {
+        "n": 1000,
+        "a": 0,
+        "b": 13,
+        "delta": -0.013,
+        "lower": -0.027082388547909956,
+        "upper": 0.0012451932282705087,
+        "category": "NO_MEANINGFUL_INCREMENT",
+        "paired_opportunities": 1000
+      },
+      "L": {
+        "n": 1000,
+        "a": 869,
+        "b": 0,
+        "delta": 0.869,
+        "lower": 0.8292374868485447,
+        "upper": 0.8980874376267082,
+        "category": "POSITIVE_INCREMENT",
+        "paired_opportunities": 1000
+      },
+      "S": {
+        "n": 1000,
+        "a": 7,
+        "b": 0,
+        "delta": 0.007,
+        "lower": -0.004522876619172381,
+        "upper": 0.018525245193382295,
+        "category": "NO_EFFECT_WITHOUT_FAULT",
+        "paired_opportunities": 1000
+      },
+      "formal_raw_valid_for_contrasts": true,
+      "status": "FORMAL_RAW_VALID",
+      "valid_for_replication": true
+    },
+    "C2": {
+      "controller_id": "C2",
+      "data_kind": "FORMAL_RAW",
+      "n": 428,
+      "expected_n": 1000,
+      "success_counts": {
+        "00": 25,
+        "10": 383,
+        "01": 42,
+        "11": 381,
+        "R": 381,
+        "N": 366,
+        "Nz": 380
+      },
+      "arm_opportunity_counts": {
+        "00": 428,
+        "10": 428,
+        "01": 428,
+        "11": 428,
+        "R": 428,
+        "N": 428,
+        "Nz": 428
+      },
+      "expected_episode_count": 7000,
+      "observed_episode_count": 2996,
+      "opportunity_files_gate": false,
+      "arm_completeness_gate": false,
+      "success_receipt_vs_final_trace_gate": true,
+      "opportunity_context_gate": true,
+      "roster_gate": false,
+      "roster_reason": "accepted",
+      "seed_block": [
+        660000,
+        679999
+      ],
+      "11_equals_R_outcome_reward_steps": true,
+      "technical_gate": false,
+      "reference_health_gate": false,
+      "fault_damage_gate": true,
+      "H": {
+        "n": 428,
+        "a": 4,
+        "b": 6,
+        "delta": -0.004672897196261682,
+        "lower": -0.038244176400696175,
+        "upper": 0.02917496188218647,
+        "category": "NO_MEANINGFUL_INCREMENT",
+        "paired_opportunities": 428
+      },
+      "L": {
+        "n": 428,
+        "a": 339,
+        "b": 0,
+        "delta": 0.7920560747663551,
+        "lower": 0.7158115115967312,
+        "upper": 0.8455670074632011,
+        "category": "POSITIVE_INCREMENT",
+        "paired_opportunities": 428
+      },
+      "S": {
+        "n": 428,
+        "a": 14,
+        "b": 0,
+        "delta": 0.03271028037383177,
+        "lower": -0.0013502498413248461,
+        "upper": 0.06581233260182283,
+        "category": "UNCERTAIN",
+        "paired_opportunities": 428
+      },
+      "formal_raw_valid_for_contrasts": false,
+      "status": "FORMAL_RAW_INVALID",
+      "valid_for_replication": false
+    },
+    "C3": {
+      "controller_id": "C3",
+      "data_kind": "FORMAL_RAW",
+      "n": 1000,
+      "expected_n": 1000,
+      "success_counts": {
+        "00": 165,
+        "10": 931,
+        "01": 117,
+        "11": 883,
+        "R": 883,
+        "N": 921,
+        "Nz": 927
+      },
+      "arm_opportunity_counts": {
+        "00": 1000,
+        "10": 1000,
+        "01": 1000,
+        "11": 1000,
+        "R": 1000,
+        "N": 1000,
+        "Nz": 1000
+      },
+      "expected_episode_count": 7000,
+      "observed_episode_count": 7000,
+      "opportunity_files_gate": true,
+      "arm_completeness_gate": true,
+      "success_receipt_vs_final_trace_gate": true,
+      "opportunity_context_gate": true,
+      "roster_gate": true,
+      "roster_reason": "accepted",
+      "seed_block": [
+        680000,
+        699999
+      ],
+      "11_equals_R_outcome_reward_steps": true,
+      "technical_gate": true,
+      "reference_health_gate": true,
+      "fault_damage_gate": true,
+      "H": {
+        "n": 1000,
+        "a": 0,
+        "b": 48,
+        "delta": -0.048,
+        "lower": -0.07084220834612202,
+        "upper": -0.024425476762829704,
+        "category": "JOINT_WORSE",
+        "paired_opportunities": 1000
+      },
+      "L": {
+        "n": 1000,
+        "a": 770,
+        "b": 4,
+        "delta": 0.766,
+        "lower": 0.7156445832738109,
+        "upper": 0.8067602726009249,
+        "category": "POSITIVE_INCREMENT",
+        "paired_opportunities": 1000
+      },
+      "S": {
+        "n": 1000,
+        "a": 6,
+        "b": 0,
+        "delta": 0.006,
+        "lower": -0.0049704838130741995,
+        "upper": 0.01700907946327174,
+        "category": "NO_EFFECT_WITHOUT_FAULT",
+        "paired_opportunities": 1000
+      },
+      "formal_raw_valid_for_contrasts": true,
+      "status": "FORMAL_RAW_VALID",
+      "valid_for_replication": true
+    },
+    "C4": {
+      "controller_id": "C4",
+      "data_kind": "FORMAL_RAW",
+      "n": 1000,
+      "expected_n": 1000,
+      "success_counts": {
+        "00": 4,
+        "10": 836,
+        "01": 3,
+        "11": 833,
+        "R": 833,
+        "N": 839,
+        "Nz": 878
+      },
+      "arm_opportunity_counts": {
+        "00": 1000,
+        "10": 1000,
+        "01": 1000,
+        "11": 1000,
+        "R": 1000,
+        "N": 1000,
+        "Nz": 1000
+      },
+      "expected_episode_count": 7000,
+      "observed_episode_count": 7000,
+      "opportunity_files_gate": true,
+      "arm_completeness_gate": true,
+      "success_receipt_vs_final_trace_gate": true,
+      "opportunity_context_gate": true,
+      "roster_gate": true,
+      "roster_reason": "accepted",
+      "seed_block": [
+        720000,
+        739999
+      ],
+      "11_equals_R_outcome_reward_steps": true,
+      "technical_gate": true,
+      "reference_health_gate": true,
+      "fault_damage_gate": true,
+      "H": {
+        "n": 1000,
+        "a": 11,
+        "b": 14,
+        "delta": -0.003,
+        "lower": -0.02463658442027903,
+        "upper": 0.01870706443893767,
+        "category": "NO_MEANINGFUL_INCREMENT",
+        "paired_opportunities": 1000
+      },
+      "L": {
+        "n": 1000,
+        "a": 831,
+        "b": 1,
+        "delta": 0.83,
+        "lower": 0.7858361421175831,
+        "upper": 0.8637127753162325,
+        "category": "POSITIVE_INCREMENT",
+        "paired_opportunities": 1000
+      },
+      "S": {
+        "n": 1000,
+        "a": 39,
+        "b": 0,
+        "delta": 0.039,
+        "lower": 0.017313489617078535,
+        "upper": 0.06008107054392385,
+        "category": "RESET_HELPS_WITHOUT_FAULT",
+        "paired_opportunities": 1000
+      },
+      "formal_raw_valid_for_contrasts": true,
+      "status": "FORMAL_RAW_VALID",
+      "valid_for_replication": true
+    }
+  },
+  "cross_controller": {
+    "status": "NOT_EVALUATED_UPSTREAM_GATES_REQUIRED",
+    "reason": "Supply independent training_attempts==1 and smoke_validated results to aggregate_cross_controller; no development outcome is pooled here."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "run_id": "V4_FORMAL_C1_2026_11_12",
+  "status": "FORMAL_RAW_COMPLETE",
+  "meaning": "Raw receipts are on disk. This is not a verdict; run recalc.py for gates, categories and branch.",
+  "seed_block": [
+    640000,
+    659999
+  ],
+  "scanned_seeds": 12325,
+  "paired_opportunities": 1000,
+  "opportunity_files_written_by_this_process": 1000,
+  "opportunity_files_kept_from_earlier_processes": 0,
+  "episodes": 7000,
+  "scan_seconds_this_process": 2317.0470000000205,
+  "cumulative_elapsed_seconds": 11183.938000000024,
+  "environment_transitions": 2440911,
+  "paper_drafting_authorized": false
+}

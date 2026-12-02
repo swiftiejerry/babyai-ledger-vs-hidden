@@ -1,0 +1,122 @@
+{
+  "technical_status": "COMPLETE",
+  "pairs_recalculated": 1000,
+  "status": "VALID_RUN",
+  "healthy": true,
+  "n": 1000,
+  "success_counts": {
+    "00": 38,
+    "01": 71,
+    "10": 953,
+    "11": 940,
+    "N": 970,
+    "Nz": 977,
+    "R": 940
+  },
+  "contrasts": {
+    "H": {
+      "a": 0,
+      "b": 13,
+      "common_success": 940,
+      "common_failure": 47,
+      "n": 1000,
+      "estimate": -0.013,
+      "interval": {
+        "lower": -0.027082388547908356,
+        "upper": 0.0012451932282707672
+      },
+      "category": "NO_MEANINGFUL_INCREMENT",
+      "detectable": false,
+      "mcnemar_exact_two_sided_p": 0.000244140625
+    },
+    "L": {
+      "a": 869,
+      "b": 0,
+      "common_success": 71,
+      "common_failure": 60,
+      "n": 1000,
+      "estimate": 0.869,
+      "interval": {
+        "lower": 0.8292374868485413,
+        "upper": 0.8980874376267085
+      },
+      "category": "POSITIVE_INCREMENT",
+      "detectable": true,
+      "mcnemar_exact_two_sided_p": 5.081170449047601e-262
+    },
+    "S": {
+      "a": 7,
+      "b": 0,
+      "common_success": 970,
+      "common_failure": 23,
+      "n": 1000,
+      "estimate": 0.007,
+      "interval": {
+        "lower": -0.004522876619172353,
+        "upper": 0.018525245193382667
+      },
+      "category": "NO_EFFECT_WITHOUT_FAULT",
+      "detectable": false,
+      "mcnemar_exact_two_sided_p": 0.015625
+    }
+  },
+  "gates": {
+    "technical": {
+      "pass": true,
+      "pairs": 1000,
+      "expected_pairs": 1000,
+      "joint_reference_mismatches": 0
+    },
+    "joint_reference": {
+      "pass": true,
+      "mismatches": 0
+    },
+    "reference_health": {
+      "pass": true,
+      "successes": 940,
+      "minimum_fraction": [
+        3,
+        4
+      ],
+      "minimum_count_at_n": 750
+    },
+    "fault_damage": {
+      "pass": true,
+      "delta_joint": 0.902,
+      "minimum_fraction": [
+        1,
+        10
+      ]
+    }
+  },
+  "categories": {
+    "H": "NO_MEANINGFUL_INCREMENT",
+    "L": "POSITIVE_INCREMENT",
+    "S": "NO_EFFECT_WITHOUT_FAULT"
+  },
+  "branch": null,
+  "descriptive": {
+    "success_counts": {
+      "00": 38,
+      "01": 71,
+      "10": 953,
+      "11": 940,
+      "N": 970,
+      "Nz": 977,
+      "R": 940
+    },
+    "delta_joint": 0.902,
+    "mcnemar_exact_two_sided_p": {
+      "H": 0.000244140625,
+      "L": 5.081170449047601e-262,
+      "S": 0.015625
+    }
+  },
+  "paper_drafting_authorized": false,
+  "paper_qualification": "NOT_READY",
+  "run_id": "V4_FORMAL_C1_2026_11_12",
+  "seed_block": [
+    640000,
+    659999
+  ]
+}
