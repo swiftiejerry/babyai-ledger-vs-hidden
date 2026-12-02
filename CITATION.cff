@@ -3,6 +3,7 @@ message: "If you use this software, derived datasets, or verification receipts, 
 title: "Disentangling Explicit Progress Ledgers from Recurrent Hidden-State Restoration under Controlled Faults: A Counterfactual Diagnostic in Sequential Decision Agents"
 version: "1.0.0"
 date-released: "2026-12-02"
+doi: "10.5281/zenodo.24745588"
 license: "MIT"
 repository-code: "https://github.com/swiftiejerry/babyai-ledger-vs-hidden"
 authors:

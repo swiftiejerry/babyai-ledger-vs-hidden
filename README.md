@@ -1,5 +1,7 @@
 # Ledger repair, not hidden-state restoration, drives recovery after a forced task-state mis-write
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24745588.svg)](https://doi.org/10.5281/zenodo.24745588)
+
 Code, derived data, receipts and figure sources for a controlled **state-component replication** on
 BabyAI `ThreeStageOpenDoors`.
 
@@ -164,3 +166,15 @@ differences against related work on explicit task-state repair and agent-memory 
 
 Machine-readable citation metadata is provided in [`CITATION.cff`](CITATION.cff) and
 [`.zenodo.json`](.zenodo.json).
+
+```bibtex
+@software{zuo2026babyailedger,
+  author       = {Zuo, Dian-Dian},
+  title        = {{Disentangling Explicit Progress Ledgers from Recurrent Hidden-State Restoration under Controlled Faults: A Counterfactual Diagnostic in Sequential Decision Agents}},
+  year         = {2026},
+  publisher    = {Zenodo},
+  version      = {v1.0.0},
+  doi          = {10.5281/zenodo.24745588},
+  url          = {https://doi.org/10.5281/zenodo.24745588}
+}
+```
